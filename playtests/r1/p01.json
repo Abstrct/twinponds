@@ -1,0 +1,20 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "It drew me a picture of the controller and told me which button, every time. Then I pressed START to see it again and it wouldn't.",
+ "events": {
+  "badm": {"fun": 7, "clear": 7, "fair": 6, "feel": 7, "funny": 8, "looks": 8, "again": true, "first": 719, "best": 1849},
+  "arch": {"fun": 7, "clear": 8, "fair": 7, "feel": 8, "funny": 7, "looks": 9, "again": true, "first": 780, "best": 2375},
+  "fire": {"fun": 9, "clear": 9, "fair": 7, "feel": 8, "funny": 10, "looks": 10, "again": true, "first": 965, "best": 3520},
+  "kite": {"fun": 6, "clear": 6, "fair": 4, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 378, "best": 2071},
+  "penny": {"fun": 8, "clear": 8, "fair": 6, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 595, "best": 1129},
+  "dive": {"fun": 7, "clear": 5, "fair": 6, "feel": 7, "funny": 9, "looks": 8, "again": true, "first": 626, "best": 3143},
+  "sun": {"fun": 7, "clear": 7, "fair": 4, "feel": 6, "funny": 10, "looks": 9, "again": true, "first": 87, "best": 718}},
+ "loved": [
+  "The event cards: a drawn controller with the buttons you need lit up yellow, and HAND THE PAD TO BARB between turns",
+  "Smoke Follows You: each hint arrives the moment you need it, and PRESS B: SMOKE HATES RABBITS made me snort",
+  "The photo album credits: STARRING DOT, and BEST DOG: ALL OF THEM"],
+ "fix_first": [
+  "Kite snaps 0.8 seconds after the words LET OUT: B! appear, so a slow reader scores 0 (p01-a-21359531)",
+  "Fall off on dive 1 and the hints never come back for dives 2 and 3 (p01-a-21210798)",
+  "Pause doesn't show the buttons (p01-b-21316359)",
+  "A solo beginner with no medal isn't at her own ceremony (p01-a-21650966)",
+  "SCORE on screen isn't the score you get on Colin and the kite (p01-a-21634397)"]}

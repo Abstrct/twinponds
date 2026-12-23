@@ -1,0 +1,47 @@
+# Puts web/ online at https://twinponds.love on every push to main.
+# The game isn't built here: web/ carries the exact ROM that was tested. After changing the game, run
+# `make web` on the Mac and commit what it changes; check.py stops the deploy if that was forgotten.
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site is whole
+        run: python3 tools/web/check.py
+      - name: No photographs in the repository
+        run: |
+          if git ls-files | grep -iE '\.(heic|jpe?g|mov|mp4)$|^Memories/|^property/|^art/src/'; then
+            echo "::error::These are private and must not be in the repository."; exit 1
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name that tune, sort of</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:28px 18px 80px;color:#22301f;background:#f7f4ea}
+h1{margin:0 0 4px;font-size:30px}h2{margin:0 0 10px;font-size:21px}p{margin:6px 0 14px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #b8b094;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:300px;font:15px/1.5 ui-monospace,Menlo,monospace}
+.t{border-top:2px solid #cfc7a8;padding:18px 0 14px}audio{width:100%;display:block}
+fieldset{border:0;padding:0;margin:12px 0 0}legend{font-weight:600;padding:0}
+.o{display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:400}.o input{width:22px;height:22px;margin:0;accent-color:#2f7d4a}
+.a{margin:12px 0 0;font-weight:600}
+button{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:8px;background:#2f7d4a;color:#fff;cursor:pointer;margin-top:12px}
+button[disabled]{background:#cfc7a8;color:#5a5640;cursor:default}
+:focus-visible{outline:3px solid #e39a1f;outline-offset:2px}[hidden]{display:none!important}
+</style>
+<h1>Name that tune, sort of</h1>
+<p>Twelve 8-bit tunes from Twin Ponds, shuffled. Each one is meant to remind you of a real song without being it. Listen, write down what it reminds you of, then look at the answer.</p>
+<label for="who">Your name</label><input type="text" id="who">
+<div id="list" style="margin-top:24px"></div>
+<div class="t"><button id="done">Finish</button><div id="out" hidden><label for="res">Your results</label><textarea id="res" readonly></textarea><button id="save">Save as a file</button><p id="msg" role="status" style="margin-top:12px"></p></div></div>
+<script>
+const A=/*AUDIO*/[];
+const T=[['01 Wheat Kin','"Wheat Kings", The Tragically Hip'],['02 Wagon Heel','"Wagon Wheel"'],['03 El Birdio','"El Scorcho", Weezer'],['04 The Arrows Are Dead','"Robots", Flight of the Conchords'],['05 Wish You Were Smoke-Free','"Wish You Were Here", Pink Floyd'],['06 High and Not Dry','"High and Dry", Radiohead'],['07 Hide Yo Flies','the Antoine Dodson meme song'],['08 Coldpatra','The Lumineers: "Ophelia", "Cleopatra" or "Angela"'],['09 Too Pale for Everyone','"She\'s Too Good for Everyone", CollegeHumor'],['10 Decent Times','"Good Times", Marcy Playground'],['11 The Old A-Frame','"The Old Apartment", Barenaked Ladies'],['12 Brief Chapter','"Grief Chapter", Mother Mother']],
+V=[['knew','Knew it straight away'],['almost','Almost had it: tip of my tongue'],['after','Only hear it now you tell me'],['no',"Don't hear it at all"],['unknown',"I don't know that song"]],
+$=i=>document.getElementById(i);
+const order=T.map((_,i)=>i);for(let i=11;i;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+$('list').innerHTML=order.map((t,n)=>`<section class="t"><h2>Tune ${n+1}</h2><audio controls preload="metadata" src="data:audio/mp4;base64,${A[t]}" aria-label="Tune ${n+1}"></audio>
+<label for="g${t}">What does it remind you of?</label><input type="text" id="g${t}" placeholder="A song, a band, or nothing"><button data-t="${t}">Show the answer</button>
+<div id="r${t}" hidden><p class="a">It's meant to nod to ${T[t][1]}.</p><fieldset><legend>So?</legend>${V.map(([k,l])=>`<label class="o"><input type="radio" name="v${t}" value="${k}">${l}</label>`).join('')}</fieldset>
+<label class="o"><input type="checkbox" id="c${t}">It's too close to the real song</label></div></section>`).join('');
+const au=[...document.querySelectorAll('audio')];au.forEach(a=>a.addEventListener('play',()=>au.forEach(b=>b!==a&&b.pause())));
+$('list').addEventListener('click',e=>{const t=e.target.dataset.t;if(t===undefined)return;$('r'+t).hidden=false;$('g'+t).readOnly=true;e.target.disabled=true;e.target.textContent='Answer shown'});
+$('done').onclick=()=>{const L=['Twin Ponds listening test: '+($('who').value.trim()||'no name'),''],n={};
+T.forEach(([f,s],t)=>{const v=document.querySelector(`input[name=v${t}]:checked`),k=v?v.value:'skip';n[k]=(n[k]||0)+1;
+L.push(f,'  guess:   '+($('g'+t).value.trim()||'(nothing)'),'  verdict: '+(v?V.find(x=>x[0]===k)[1]:'not answered')+($('c'+t).checked?', TOO CLOSE':''))});
+L.splice(1,0,`knew ${n.knew||0}, almost ${n.almost||0}, only after ${n.after||0}, not at all ${n.no||0}, song unknown ${n.unknown||0}, not answered ${n.skip||0}`);
+$('res').value=L.join('\n');$('out').hidden=false;$('res').focus()};
+$('save').onclick=()=>{const f='music-'+(($('who').value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))||'friend')+'.txt',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('res').value],{type:'text/plain'}));a.download=f;a.click();$('msg').textContent='Saved as '+f+' in Downloads.'};
+</script></html>

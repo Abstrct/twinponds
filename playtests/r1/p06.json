@@ -1,0 +1,25 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "I own every port of California Games and none of them has a palette this good. Now make seven HUDs agree on where the score goes.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 6, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 776, "best": 2139},
+  "arch":  {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 1295, "best": 5110},
+  "fire":  {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 8, "looks": 10, "again": true, "first": 2340, "best": 3385},
+  "kite":  {"fun": 6, "clear": 7, "fair": 7, "feel": 7, "funny": 7, "looks": 8, "again": false, "first": 1437, "best": 3297},
+  "penny": {"fun": 7, "clear": 6, "fair": 5, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 100, "best": 1190},
+  "dive":  {"fun": 8, "clear": 7, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 1230, "best": 3016},
+  "sun":   {"fun": 8, "clear": 7, "fair": 6, "feel": 7, "funny": 10, "looks": 9, "again": true, "first": 0, "best": 1590}
+ },
+ "loved": [
+  "The photo album credits: portrait pixel art, date stamps, stickers, and our names in it",
+  "Smoke Follows You: translucent smoke over a firelit night scene, with sparkles when the marshmallow is ready",
+  "Shape coding that survives colour-blindness: the dive guide (diamond, square, X) and the kite gauge (dots, hatching)",
+  "Colin's face, and Penny's swollen pink snoot",
+  "The menu crew holding up the sign"
+ ],
+ "fix_first": [
+  "p06-hud-22023146: seven different HUD layouts",
+  "p06-sting-22343150: first bee takes 50 points with no number and 18 frames of warning",
+  "p06-match-22024846: ceremony and title plaques drawn into CRT overscan",
+  "p06-tally-21046083: archery tally is 2-pixel dots told apart by colour",
+  "p06-badm-22138659 (with correction p06-badm-22207535): two rings, one tip that says 'the ring'"
+ ]}

@@ -1,0 +1,11 @@
+{"overall": 7, "vs_cg": 7, "quote": "Funniest thing I've ever scored zero in. Tell me which button and I'll stay for all seven.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 7, "fair": 6, "feel": 6, "funny": 8, "looks": 9, "again": true, "first": 220, "best": 1345},
+  "arch":  {"fun": 7, "clear": 9, "fair": 8, "feel": 7, "funny": 6, "looks": 9, "again": true, "first": 0, "best": 1240},
+  "fire":  {"fun": 5, "clear": 4, "fair": 4, "feel": 5, "funny": 8, "looks": 9, "again": false, "first": 0, "best": 1580},
+  "kite":  {"fun": 8, "clear": 8, "fair": 8, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 28, "best": 1671},
+  "penny": {"fun": 6, "clear": 6, "fair": 4, "feel": 5, "funny": 8, "looks": 9, "again": false, "first": 70, "best": 900},
+  "dive":  {"fun": 8, "clear": 8, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 90, "best": 1351},
+  "sun":   {"fun": 7, "clear": 5, "fair": 5, "feel": 6, "funny": 10, "looks": 10, "again": true, "first": 170, "best": 902}},
+ "loved": ["Colin's face", "SNAP! NEXT STOP: QUEBEC, and the B coin that warned me about three seconds before", "Credits: STARRING, WITH, AND OF COURSE, using our names over the photo album", "The pad drawn on every event card: I never read a word and knew the buttons", "Polar Dive's three judges, and a sign for every step"],
+ "fix_first": ["Smoke Follows You: obeying the signs still coughs you out, 34 of 36 runs (p02-fire-60819751)", "Smoke Follows You: the sign says the smoke leaves while it is choking you (p02-fire-60854525)", "SPF Colin: the nag hides the only line that names B (p02-sun-59975953)", "Sign-up: mashing A enrols twelve players, then START! looks frozen (p02-c-60857460)", "Bronze out of a beginner's reach in Penny and SPF Colin, easy elsewhere (p02-pp-60969631)"]}

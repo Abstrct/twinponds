@@ -1,0 +1,22 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "Two frames from thumb to picture, B cancels the chomp, and then the menu tells me to LET GO OF THE BUTTONS. Buddy. Never.",
+ "events": {
+  "badm":  {"fun": 9, "clear": 8, "fair": 8, "feel": 9, "funny": 10, "looks": 9, "again": true, "first": 1030, "best": 3895},
+  "arch":  {"fun": 8, "clear": 9, "fair": 8, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 2050, "best": 6350},
+  "fire":  {"fun": 7, "clear": 8, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 2355, "best": 4220},
+  "kite":  {"fun": 8, "clear": 7, "fair": 6, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 1318, "best": 3690},
+  "penny": {"fun": 9, "clear": 8, "fair": 8, "feel": 9, "funny": 8, "looks": 9, "again": true, "first": 1202, "best": 4672},
+  "dive":  {"fun": 9, "clear": 9, "fair": 9, "feel": 9, "funny": 9, "looks": 9, "again": true, "first": 1939, "best": 4115},
+  "sun":   {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 10, "looks": 9, "again": true, "first": 2505, "best": 3257}},
+ "loved": [
+  "Input latency: 2-3 frames from press to picture for most buttons in most events, and a direction held through 3-2-1 works on GO",
+  "Badminton's swing: contact 2 frames after A, an 8-frame PERFECT window, EARLY and LATE called out",
+  "Penny's movement: 6-frame jump buffer, variable jump, air chomp keeps your speed, B cancels a whiffed chomp",
+  "Polar Dive's stroke rhythm beats mashing, and the later splash scenes can be mashed through",
+  "TRY AGAIN on the practice pause menu: back in control in 3.1-4.2 s"],
+ "fix_first": [
+  "Mashing A after an event locks you out: 11 s to retry instead of 6 (p09-mash-60301970)",
+  "Kite ends your turn after 12 s hands off, even flying in the green (p09-idle2-60803423)",
+  "3-2-1 can't be skipped on a practice retry (p09-321-60740296)",
+  "Archery eats an A pressed within 7 frames of GO or the next arrow (p09-ar-60360431)",
+  "The round 1 tow in archery can't be skipped, round 2's can (p09-ar-60373114)"]}

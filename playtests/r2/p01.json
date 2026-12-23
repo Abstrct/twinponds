@@ -1,0 +1,24 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "I did exactly what the sign told me and the kite fell in the pond. Then the dogs came on and I forgave everybody.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 8, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 585, "best": 1410},
+  "arch":  {"fun": 7, "clear": 7, "fair": 8, "feel": 7, "funny": 7, "looks": 9, "again": true, "first": 625, "best": 2115},
+  "fire":  {"fun": 8, "clear": 9, "fair": 6, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 1200, "best": 2370},
+  "kite":  {"fun": 5, "clear": 3, "fair": 4, "feel": 5, "funny": 8, "looks": 9, "again": false, "first": 0, "best": 844},
+  "penny": {"fun": 8, "clear": 8, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 517, "best": 1020},
+  "dive":  {"fun": 6, "clear": 5, "fair": 5, "feel": 6, "funny": 10, "looks": 9, "again": true, "first": 148, "best": 1003},
+  "sun":   {"fun": 8, "clear": 8, "fair": 7, "feel": 7, "funny": 10, "looks": 10, "again": true, "first": 591, "best": 879}
+ },
+ "loved": [
+  "Sign-up: three presses a letter, a joke under every sponsor, and it asks before throwing your players away",
+  "Hints that turn up at the moment you need them (RUN TO THE ARROW, PRESS B: SAY WHITE RABBITS), and the pause screen lists the buttons again",
+  "Colin's face, the goose judge crying, and the dog who gave my belly flop a 7",
+  "The photo album credits: my name under STARRING, nine dogs, BEST DOG: ALL OF THEM, SAFE HOME EVERYBODY"
+ ],
+ "fix_first": [
+  "Kite sign and B coin keep saying LET OUT after the string is slack, so obeying it crashes you (p01-kite-33844897)",
+  "Polar Dive never tells a player who holds RIGHT to press A (p01-edge-34031112)",
+  "A zero in the kite pays no silver: 4 golds to 3 and I lost by a point (p01-k0-34293192)",
+  "The champion's photo breaks into scrambled blocks as it fades (p01-match-34160097)",
+  "LET GO OF A IN THE GREEN is taught in mid-air, in about a second, once (p01-tap-34032163)"
+ ]}

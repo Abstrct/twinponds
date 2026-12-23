@@ -1,0 +1,26 @@
+{
+ "overall": 8,
+ "vs_cg": 8,
+ "quote": "Colin went for a sandwich, the goose gave me a 1, and Bob has beaten me seventeen straight. That's a long weekend.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 8, "fair": 5, "feel": 7, "funny": 9, "looks": 9, "again": true,  "first": 615,  "best": 2050},
+  "arch":  {"fun": 8, "clear": 9, "fair": 8, "feel": 8, "funny": 7, "looks": 9, "again": true,  "first": 640,  "best": 4095},
+  "fire":  {"fun": 6, "clear": 6, "fair": 4, "feel": 7, "funny": 9, "looks": 9, "again": true,  "first": 600,  "best": 2090},
+  "kite":  {"fun": 8, "clear": 7, "fair": 7, "feel": 8, "funny": 8, "looks": 9, "again": true,  "first": 1554, "best": 2389},
+  "penny": {"fun": 7, "clear": 7, "fair": 7, "feel": 7, "funny": 8, "looks": 7, "again": true,  "first": 201,  "best": 1890},
+  "dive":  {"fun": 8, "clear": 7, "fair": 7, "feel": 8, "funny": 9, "looks": 9, "again": true,  "first": 493,  "best": 3343},
+  "sun":   {"fun": 9, "clear": 8, "fair": 8, "feel": 8, "funny": 10, "looks": 9, "again": true, "first": 688,  "best": 1370}
+ },
+ "loved": [
+  "SPF Colin, start to finish: LA LA LA, WHY, and HE WENT FOR A SANDWICH",
+  "The bonfire, the snapshot and the 26-photo album with tonight's scores in the credits",
+  "Canadiana that's overheard, not painted on: PLAY WHEAT KINGS AGAIN, TOQUE STAYS ON TILL JULY, 4 C, white rabbits, the goose judging under the striped blanket"
+ ],
+ "fix_first": [
+  "Smoke Follows You coughs out anyone who just follows the signs, 10 times in 10 (p04-smk-60687021)",
+  "The Bob won all 17 of my badminton games, and the card never shows the score of the game (p04-beer-60798056)",
+  "The black flies in Penny's event are teal bluebottles (p04-fly-60627254)",
+  "Colin's hat, hand and towel come at the same seconds for every player (p04-hat200-60794710)",
+  "The medal table ticker is all admin and no jokes (p04-tick-60830420)"
+ ]
+}

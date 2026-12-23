@@ -1,0 +1,22 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "Chapter one is still California Games. This is the first thing I'd put in chapter two, once somebody gives the bonfire a drum roll.",
+ "events": {
+  "badm":  {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true,  "first": 823,  "best": 4345},
+  "arch":  {"fun": 8, "clear": 9, "fair": 8, "feel": 8, "funny": 7, "looks": 9, "again": true,  "first": 1535, "best": 5750},
+  "fire":  {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 9, "looks": 9, "again": true,  "first": 1345, "best": 5280},
+  "kite":  {"fun": 6, "clear": 7, "fair": 8, "feel": 7, "funny": 7, "looks": 9, "again": false, "first": 1107, "best": 3604},
+  "penny": {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 9, "looks": 8, "again": true,  "first": 2088, "best": 5589},
+  "dive":  {"fun": 6, "clear": 8, "fair": 6, "feel": 7, "funny": 9, "looks": 9, "again": true,  "first": 1151, "best": 5079},
+  "sun":   {"fun": 8, "clear": 7, "fair": 4, "feel": 7, "funny": 10, "looks": 9, "again": true, "first": 927,  "best": 3168}},
+ "loved": [
+  "Archery's three acts: still target, wind, then the ATV tows it away",
+  "SPF Colin's face, and HE WENT SWIMMING wiping out a perfect coat",
+  "The credits: STARRING INGRID, AND OF COURSE KIT, then the album and SEE YOU NEXT MAY",
+  "One-line hints that arrive at the moment you need them and then stop",
+  "The practice screen: 1030 MORE FOR SILVER with RETRY already selected"],
+ "fix_first": [
+  "p10-s-22001872: the bonfire ceremony gives away the winner on its first frame",
+  "p10-tgt-22093646: nobody is told the score to beat in a hot-seat match",
+  "p10-sun-22574121: SPF Colin scores most casual turns near zero, last event of the night",
+  "p10-dive-22162392: five seconds of flying in a 41 second dive turn",
+  "p10-kite-22716464: the kite has no last act"]}

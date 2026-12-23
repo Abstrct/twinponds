@@ -1,0 +1,24 @@
+{"overall": 8, "vs_cg": 7,
+ "quote": "The goose gave my belly flop a zero. I went straight back up the dock.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 7, "fair": 6, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 1203, "best": 3525},
+  "arch":  {"fun": 9, "clear": 9, "fair": 8, "feel": 8, "funny": 8, "looks": 10, "again": true, "first": 1195, "best": 5110},
+  "fire":  {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 880, "best": 5215},
+  "kite":  {"fun": 6, "clear": 7, "fair": 7, "feel": 7, "funny": 8, "looks": 8, "again": false, "first": 1170, "best": 4140},
+  "penny": {"fun": 9, "clear": 7, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 617, "best": 4209},
+  "dive":  {"fun": 9, "clear": 8, "fair": 7, "feel": 9, "funny": 10, "looks": 9, "again": true, "first": 44, "best": 4128},
+  "sun":   {"fun": 7, "clear": 7, "fair": 6, "feel": 7, "funny": 10, "looks": 10, "again": true, "first": 1161, "best": 3222}
+ },
+ "loved": [
+  "Polar Dive's trick list: B, X and Y in different orders make named dives, and a repeat gets SEEN IT. HALF MARKS",
+  "Archery's three ends, plus HUMBLE PIE and splitting your own arrow",
+  "Colin's face, and HE WENT SWIMMING! after a full coat",
+  "The photo album credits"
+ ],
+ "fix_first": [
+  "Tapping A to retry locks you on LET GO OF THE BUTTONS (p05-dive-21493759)",
+  "Kite: one four-loop routine is solved, and scores the same every run (p05-kite-22429205, corrected by p05-kite-22577183)",
+  "Practice never shows your best or last score (p05-dive-22726758)",
+  "Badminton: smashing everything beats mixing shots (p05-badm-22140875)",
+  "Freezing on dive 1 ends the whole turn (p05-dive-22728640)"
+ ]}

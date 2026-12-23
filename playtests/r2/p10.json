@@ -1,0 +1,21 @@
+{"overall": 8, "vs_cg": 7,
+ "quote": "Epyx never sent me home with an ending this good. Now make the beer dangerous and the water cold.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 8, "fair": 6, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 2025, "best": 5200},
+  "arch":  {"fun": 7, "clear": 9, "fair": 8, "feel": 7, "funny": 7, "looks": 9, "again": true, "first": 2525, "best": 5850},
+  "fire":  {"fun": 6, "clear": 8, "fair": 5, "feel": 6, "funny": 9, "looks": 9, "again": true, "first": 40, "best": 4555},
+  "kite":  {"fun": 7, "clear": 8, "fair": 5, "feel": 7, "funny": 9, "looks": 10, "again": true, "first": 148, "best": 2622},
+  "penny": {"fun": 8, "clear": 7, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 57, "best": 4104},
+  "dive":  {"fun": 7, "clear": 8, "fair": 7, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 1584, "best": 4051},
+  "sun":   {"fun": 8, "clear": 8, "fair": 7, "feel": 7, "funny": 10, "looks": 10, "again": true, "first": 1659, "best": 3234}},
+ "loved": [
+  "The ending: podium, champion's photo, credits starring the players by name, then REMATCH",
+  "SPF Colin: nothing in California Games is this funny",
+  "Hints that teach the next verb only when you need it",
+  "Penny: mashing earns about 300, aiming earns about 3600"],
+ "fix_first": [
+  "Beer is a dominant strategy (p10-badm-34680770)",
+  "The swim and ladder in Polar Dive have no stakes (p10-dive-34682663)",
+  "Same player goes first in all seven events (p10-match-34684639)",
+  "Solo medal marks aren't on one scale (p10-kite-34683720, corrected by a later note)",
+  "A cough is punished four times (p10-fire-34689671)"]}

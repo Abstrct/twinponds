@@ -1,0 +1,16 @@
+{"overall": 7, "vs_cg": 7, "quote": "Best looking thing I've ever been bad at. I pressed A 45 times and it told me I fell asleep.",
+ "events": {
+  "badm": {"fun": 5, "clear": 5, "fair": 4, "feel": 6, "funny": 7, "looks": 9, "again": false, "first": 444, "best": 1010},
+  "arch": {"fun": 7, "clear": 5, "fair": 7, "feel": 7, "funny": 7, "looks": 10, "again": true, "first": 0, "best": 975},
+  "fire": {"fun": 8, "clear": 8, "fair": 7, "feel": 7, "funny": 8, "looks": 10, "again": true, "first": 0, "best": 2830},
+  "kite": {"fun": 7, "clear": 8, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 37, "best": 1295},
+  "penny": {"fun": 4, "clear": 4, "fair": 5, "feel": 5, "funny": 7, "looks": 9, "again": false, "first": 0, "best": 320},
+  "dive": {"fun": 7, "clear": 6, "fair": 6, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 0, "best": 916},
+  "sun": {"fun": 7, "clear": 6, "fair": 3, "feel": 5, "funny": 10, "looks": 9, "again": true, "first": 0, "best": 1695}},
+ "loved": ["Colin's face when you squirt him, and COLIN IS A LOBSTER / YOU HAD ONE JOB", "Smoke Follows You: golden marshmallow in five seconds, the hints arrive exactly when you need them", "The photo album credits", "Getting frozen into a popsicle, and the goose always scoring 0", "Retry is one press away, and the table says how many points you were short"],
+ "fix_first": [
+  "Archery calls a masher asleep and ends the turn with 0 arrows (p02-arch2-21056421)",
+  "LET GO OF THE BUTTONS locks out anyone tapping A, on the hand-over card and the tables (p02-two-21773395, p02-arch2-21062739; ignore p02-card-21701063)",
+  "Penny: mash A for a minute, score 0, never told to jump (p02-penny3-21569146)",
+  "SPF Colin pays beginners nothing (p02-sun-r2-21556777, p02-sun2-21960712)",
+  "Name entry never jumps to END (p02-boot-20836451)"]}

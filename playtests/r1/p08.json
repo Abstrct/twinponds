@@ -1,0 +1,13 @@
+{"overall": 8, "vs_cg": 7,
+ "quote": "Archery is the best score attack on this cart. Then I found the kite's infinite money and stopped looking up.",
+ "events": {
+  "badm":  {"fun": 8, "clear": 6, "fair": 6, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 823, "best": 5502},
+  "arch":  {"fun": 9, "clear": 9, "fair": 9, "feel": 9, "funny": 8, "looks": 9, "again": true, "first": 1355, "best": 6850},
+  "fire":  {"fun": 7, "clear": 7, "fair": 5, "feel": 6, "funny": 8, "looks": 10, "again": true, "first": 1470, "best": 5830},
+  "kite":  {"fun": 6, "clear": 8, "fair": 4, "feel": 8, "funny": 8, "looks": 9, "again": false, "first": 1439, "best": 7827},
+  "penny": {"fun": 9, "clear": 8, "fair": 8, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 2025, "best": 5589},
+  "dive":  {"fun": 8, "clear": 7, "fair": 8, "feel": 7, "funny": 10, "looks": 9, "again": true, "first": 1151, "best": 5038},
+  "sun":   {"fun": 7, "clear": 7, "fair": 5, "feel": 7, "funny": 10, "looks": 10, "again": true, "first": 120, "best": 3790}
+ },
+ "loved": ["Archery: skill doubles your score, trick shots cost you a gold streak, Robin Hood pays for real grouping", "Every player in a match gets the same wind and gusts, so nobody loses to a dice roll", "Dive judges that want different things: the dog scores belly flops, the goose only respects a clean entry, repeats get half marks", "Mashing and holding a button score close to zero in all seven", "The photo album credits, with our names in them"],
+ "fix_first": ["Kite figure eights never go stale: 6000+ with no risk (p08-eight-21874217)", "SPF Colin pays the last 2 percent of a coat more than the first 98 (p08-coat-22422941)", "Cough meter fills in clean air (p08-smoke-21668759)", "Badminton: card says save the beer, score says drink it and smash every shot (p08-beer-21303094)", "OTHER STYLE is the biggest line on the results card (p08-other-21688719)"]}

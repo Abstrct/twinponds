@@ -1,0 +1,141 @@
+{
+ "rom": "fb86884c0835",
+ "ram": {
+  "pause_ok": 7726,
+  "event_idx": 5047,
+  "demo_on": 7727,
+  "mosaic_sh": 89,
+  "txt_map": 1896
+ },
+ "pause_mosaic": 51,
+ "name_entry": {
+  "cx": 1143,
+  "cy": 1144,
+  "len": 1145,
+  "name": 1146,
+  "grid": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-'",
+  "cols": 13,
+  "max": 8,
+  "row": 24,
+  "text": "A ADD  B "
+ },
+ "final": {
+  "text": "REMATCH"
+ },
+ "events": [
+  {
+   "id": "badm",
+   "name": "BACKYARD BADMINTON",
+   "lit": [
+    "left",
+    "right",
+    "A",
+    "B",
+    "X"
+   ],
+   "labels": {
+    "dpad": "MOVE",
+    "A": "SWING",
+    "B": "JUMP",
+    "X": "SIP BEER"
+   }
+  },
+  {
+   "id": "arch",
+   "name": "MEADOW ARCHERY",
+   "lit": [
+    "up",
+    "down",
+    "left",
+    "right",
+    "A"
+   ],
+   "labels": {
+    "dpad": "AIM",
+    "A": "HOLD+LET GO"
+   }
+  },
+  {
+   "id": "fire",
+   "name": "SMOKE FOLLOWS YOU",
+   "lit": [
+    "left",
+    "right",
+    "A",
+    "B"
+   ],
+   "labels": {
+    "dpad": "WALK ROUND",
+    "A": "HOLD: ROAST",
+    "B": "RABBITS!"
+   }
+  },
+  {
+   "id": "kite",
+   "name": "GO FLY A KITE",
+   "lit": [
+    "left",
+    "right",
+    "A",
+    "B"
+   ],
+   "labels": {
+    "dpad": "STEER",
+    "A": "REEL",
+    "B": "LET OUT"
+   }
+  },
+  {
+   "id": "penny",
+   "name": "PENNY VS BLACK FLIES",
+   "lit": [
+    "up",
+    "left",
+    "right",
+    "A",
+    "B"
+   ],
+   "labels": {
+    "dpad": "RUN, AIM UP",
+    "A": "CHOMP",
+    "B": "JUMP"
+   }
+  },
+  {
+   "id": "dive",
+   "name": "POLAR DIVE",
+   "lit": [
+    "left",
+    "right",
+    "A",
+    "B",
+    "X",
+    "Y"
+   ],
+   "labels": {
+    "dpad": "SPIN",
+    "A": "JUMP+TUCK",
+    "B": "TRICKS",
+    "X": "TRICKS",
+    "Y": "TRICKS"
+   }
+  },
+  {
+   "id": "sun",
+   "name": "SPF COLIN",
+   "lit": [
+    "up",
+    "down",
+    "left",
+    "right",
+    "A",
+    "B"
+   ],
+   "labels": {
+    "dpad": "AIM",
+    "A": "SQUIRT",
+    "B": "RUB IN"
+   }
+  }
+ ]
+}

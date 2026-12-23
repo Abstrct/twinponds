@@ -1,0 +1,23 @@
+{"overall": 8, "vs_cg": 8, "quote": "Two frames from thumb to pixel in every event, then GO! lies to me for forty.",
+ "events": {
+  "badm": {"fun": 8, "clear": 8, "fair": 8, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 1262, "best": 3846},
+  "arch": {"fun": 8, "clear": 9, "fair": 8, "feel": 9, "funny": 7, "looks": 9, "again": true, "first": 1535, "best": 5350},
+  "fire": {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 1910, "best": 5280},
+  "kite": {"fun": 7, "clear": 6, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 1439, "best": 4573},
+  "penny": {"fun": 9, "clear": 9, "fair": 8, "feel": 9, "funny": 9, "looks": 9, "again": true, "first": 1028, "best": 5078},
+  "dive": {"fun": 7, "clear": 7, "fair": 8, "feel": 6, "funny": 9, "looks": 8, "again": true, "first": 1166, "best": 3606},
+  "sun": {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 10, "looks": 10, "again": true, "first": 2040, "best": 3781}
+ },
+ "loved": [
+  "Input latency: the picture answers the pad 2 or 3 frames after the press in nearly everything I measured, with next to no slowdown",
+  "Penny's handling: tap or hold for jump height, a 5-frame jump buffer, turns round in 8 frames",
+  "Colin's face, in every state, and the credits album with our names in it",
+  "Power-on to the menu in under 2 seconds, and REMATCH at the end"
+ ],
+ "fix_first": [
+  "GO! shows for 40 frames before the pad works, in all seven events (p09-go-21744894)",
+  "Mashing A can lock the ready card on LET GO OF THE BUTTONS for as long as you mash (p09-flow-21887973)",
+  "No quick restart in Practice: 5 presses, 6.5 to 7.7 s at best (p09-rs-22244019)",
+  "Polar Dive is 46% unskippable cutscene (p09-d2-21747259)",
+  "Badminton's clock burns 2 s after every point (p09-b2-20998212)"
+ ]}

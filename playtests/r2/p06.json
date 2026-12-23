@@ -1,0 +1,26 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "I own every port of California Games. None of them ever made me stop and zoom in on the fireworks.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 7, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 1035, "best": 2570},
+  "arch":  {"fun": 9, "clear": 9, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 1155, "best": 4900},
+  "fire":  {"fun": 8, "clear": 8, "fair": 8, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 1030, "best": 3880},
+  "kite":  {"fun": 6, "clear": 6, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 1462, "best": 1972},
+  "penny": {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 1127, "best": 3266},
+  "dive":  {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 1689, "best": 3553},
+  "sun":   {"fun": 6, "clear": 5, "fair": 5, "feel": 6, "funny": 10, "looks": 10, "again": true, "first": 1638, "best": 1715}
+ },
+ "loved": [
+  "The credits album: 27 pictures that hold up at pixel level, with real jokes in the captions",
+  "Fireworks in the champion's sponsor colours",
+  "Archery: the inset target close-up, the wind, and splitting my own arrow for +800",
+  "Colin's face as the playfield",
+  "Replacement kites: a bed sheet, then a pizza box",
+  "Colour-blind care: sparks closing on a golden marshmallow, striped wasps, hatching on the kite's red zone"
+ ],
+ "fix_first": [
+  "p06-kite2-34537428 Kite: SEEN IT. NEXT TRICK! never says what the next trick is",
+  "p06-sun-34548993 Colin: when COAT stalls, nothing tells you which patch is missing",
+  "p06-kite-34545383 Red penalty numbers vanish into dark or busy backgrounds",
+  "p06-penny-34539880 Penny and Badminton HUD rows jammed together",
+  "p06-alb-34547501 Credits: small yellow caption line sinks into the tan wood page"
+ ]}

@@ -1,0 +1,24 @@
+{"overall": 8, "vs_cg": 7,
+ "quote": "I spent a night trying to break it and the only thing that fell apart was the arithmetic.",
+ "events": {
+  "badm":  {"fun": 7, "clear": 7, "fair": 6, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 835, "best": 2411},
+  "arch":  {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 7, "looks": 9, "again": true, "first": 1295, "best": 4650},
+  "fire":  {"fun": 8, "clear": 7, "fair": 8, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 2445, "best": 4730},
+  "kite":  {"fun": 7, "clear": 7, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 1302, "best": 2972},
+  "penny": {"fun": 8, "clear": 7, "fair": 7, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 1271, "best": 3865},
+  "dive":  {"fun": 7, "clear": 8, "fair": 7, "feel": 7, "funny": 8, "looks": 8, "again": true, "first": 973, "best": 3903},
+  "sun":   {"fun": 6, "clear": 4, "fair": 4, "feel": 7, "funny": 10, "looks": 10, "again": true, "first": 0, "best": 3245}
+ },
+ "loved": [
+  "Three hours of random input, scrambled saves and every button held at once: no crash, no hang, no soft-lock",
+  "Edge cases somebody actually thought about: a nobody-scored match says NO MEDALS TODAY, six people fit on the podium, mashing the hand-over card says LET GO OF THE BUTTONS",
+  "Tapping A on pad 2 in badminton: GORD IS A PERSON NOW!",
+  "Colin's face, and the photo album as credits"
+ ],
+ "fix_first": [
+  "SPF Colin's score hides a debt, so +50 pops up and nothing moves (p07-b2-22189009)",
+  "99% coat pays 263 and a quarter of a bronze (p07-b5-22930372)",
+  "Archery wind, kite gusts and Colin's pranks are the same script every time (p07-b4-22790284)",
+  "A pad 2 Gord who stands still gives away 2,500 points and a place on the wall (p07-g-21690427)",
+  "Kite crashes and badminton spills are only charged on the card (p07-b3-22572613)"
+ ]}

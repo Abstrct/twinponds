@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin Ponds scorecard</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:820px;margin:0 auto;padding:28px 18px 80px;color:#22301f;background:#f7f4ea}
+h1{margin:0 0 4px;font-size:30px}h2{margin:36px 0 6px;font-size:21px}p{margin:6px 0 14px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=number],textarea,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #b8b094;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:76px}
+.ev{border-top:2px solid #cfc7a8;padding:14px 0 6px}.ev h3{margin:0 0 8px;font-size:19px}
+.row{display:grid;grid-template-columns:210px 1fr 34px;gap:12px;align-items:center;margin:7px 0}
+.row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#2f7d4a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{display:flex;gap:10px;align-items:center;margin:10px 0;font-weight:600}.chk input{width:22px;height:22px;accent-color:#2f7d4a}
+button{font:inherit;font-weight:700;padding:14px 22px;border:0;border-radius:8px;background:#2f7d4a;color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e39a1f;outline-offset:2px}
+#msg{margin-top:12px;font-weight:600}
+@media(max-width:560px){.row{grid-template-columns:1fr 34px}.row span{grid-column:1/-1}}
+</style>
+<h1>Twin Ponds scorecard</h1>
+<p>One each. Be brutally honest: nobody's feelings are in this game. 1 is dreadful, 5 is fine, 10 is as good as games get. Leave a slider alone if you didn't play that event.</p>
+<form id="f">
+<label for="name">Your name</label><input type="text" id="name" required>
+<label for="level">You and video games</label>
+<select id="level"><option>noob</option><option selected>casual</option><option>gamer</option><option>expert</option></select>
+<label class="chk"><input type="checkbox" id="cg"> I have played California Games</label>
+<h2>The events</h2><div id="evs"></div>
+<h2>The whole thing</h2>
+<div class="row"><span>Overall</span><input type="range" id="overall" min="1" max="10" value="5" aria-label="Overall"><output>-</output></div>
+<div class="row"><span>As good as California Games?</span><input type="range" id="vs_cg" min="1" max="10" value="5" aria-label="As good as California Games"><output>-</output></div>
+<label for="music">Which songs did you recognise? Which tune is that supposed to be?</label><textarea id="music"></textarea>
+<label for="loved">Best things (one per line)</label><textarea id="loved"></textarea>
+<label for="fix">Fix these first (one per line)</label><textarea id="fix"></textarea>
+<label for="quote">Say it in one sentence</label><input type="text" id="quote">
+<p style="margin-top:24px"><button>Save my card</button></p><div id="msg" role="status"></div>
+</form>
+<script>
+const EV={badm:'Backyard Badminton',arch:'Meadow Archery',fire:'Smoke Follows You',kite:'Go Fly a Kite',penny:'Penny vs Black Flies',dive:'Polar Dive',sun:'SPF Colin'},
+AX={fun:'Fun',clear:'I knew what to do',fair:'Fair',feel:'Felt good to control',funny:'Funny',looks:'Looks'};
+const $=i=>document.getElementById(i);
+$('evs').innerHTML=Object.entries(EV).map(([e,n])=>`<div class="ev"><h3>${n}</h3>`+Object.entries(AX).map(([a,l])=>`<div class="row"><span>${l}</span><input type="range" id="${e}_${a}" min="1" max="10" value="5" aria-label="${n}: ${l}"><output>-</output></div>`).join('')+
+`<label class="chk"><input type="checkbox" id="${e}_again"> I'd play it again right now</label><div class="two"><div><label for="${e}_first">First score</label><input type="number" id="${e}_first"></div><div><label for="${e}_best">Best score</label><input type="number" id="${e}_best"></div></div></div>`).join('');
+const set=new Set;
+document.querySelectorAll('input[type=range]').forEach(r=>['input','click'].forEach(k=>r.addEventListener(k,()=>{set.add(r.id);r.nextElementSibling.value=r.value})));
+const v=i=>set.has(i)?+$(i).value:null,num=i=>$(i).value===''?null:+$(i).value,lines=i=>$(i).value.split('\n').map(s=>s.trim()).filter(Boolean);
+$('f').addEventListener('submit',x=>{x.preventDefault();const o={name:$('name').value.trim(),level:$('level').value,played_cg:$('cg').checked,overall:v('overall'),vs_cg:v('vs_cg'),quote:$('quote').value,music:$('music').value,loved:lines('loved'),fix_first:lines('fix'),events:{}};
+for(const e in EV){const q={};for(const a in AX)q[a]=v(e+'_'+a);if(Object.values(q).some(z=>z!==null)){q.again=$(e+'_again').checked;q.first=num(e+'_first');q.best=num(e+'_best');o.events[e]=q}}
+const f=(o.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'friend')+'.json',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=f;a.click();
+$('msg').textContent='Saved as '+f+' in Downloads. Reload the page for the next person.'});
+</script></html>

@@ -1,0 +1,18 @@
+# The photographs, and everything that carries their faces or their GPS: never in the repository
+Memories/
+art/src/
+property/
+
+# Made by `make`
+build/
+/twin_ponds.sfc
+*.srm
+__pycache__/
+*.pyc
+
+# Big playtest films, and this Mac's own files
+playtests/**/*.mp4
+playtests/friends/listen.html
+credits.mp4
+.DS_Store
+.claude/settings.local.json

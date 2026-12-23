@@ -1,0 +1,20 @@
+{"overall": 8, "vs_cg": 7,
+ "quote": "I tried for an hour to make the scores not add up. They add up. Then the medal table told me 5 points and 0 points are level.",
+ "events": {
+  "badm":  {"fun": 8, "clear": 7, "fair": 6, "feel": 8, "funny": 8, "looks": 9, "again": true,  "first": 1340, "best": 3505},
+  "arch":  {"fun": 8, "clear": 7, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true,  "first": 100,  "best": 5550},
+  "fire":  {"fun": 7, "clear": 7, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true,  "first": 170,  "best": 3765},
+  "kite":  {"fun": 6, "clear": 6, "fair": 5, "feel": 7, "funny": 7, "looks": 9, "again": false, "first": 50,   "best": 3270},
+  "penny": {"fun": 8, "clear": 7, "fair": 8, "feel": 8, "funny": 9, "looks": 8, "again": true,  "first": 220,  "best": 3643},
+  "dive":  {"fun": 7, "clear": 6, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true,  "first": 0,    "best": 3873},
+  "sun":   {"fun": 7, "clear": 6, "fair": 7, "feel": 7, "funny": 9, "looks": 8, "again": true,  "first": 0,    "best": 2200}
+ },
+ "loved": ["The photo album credits, with your own names in them",
+           "Result cards that show their sums, and the sums are right every time",
+           "Ties and all-zero matches have their own endings: CO-CHAMPS, and NO MEDALS TODAY",
+           "Pausing never costs you anything: no leaked button press, clock and score frozen"],
+ "fix_first": ["Medal table claims LEVEL PTS when nobody is level (p07-lvl-35035831)",
+               "Pad 2 tap after the whistle wipes a badminton score off the wall (p07-badm-35331205)",
+               "A friend as Gord can throw a match for medals (p07-badm-35332068)",
+               "Kite rewards luck over flying, and pays idlers (p07-kite-35334708, p07-kite-35333543)",
+               "CALL IT A DAY in a match needs a NO/YES (p07-badm-35338094)"]}

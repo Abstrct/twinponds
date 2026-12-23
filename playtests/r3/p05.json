@@ -1,0 +1,25 @@
+{"overall": 8, "vs_cg": 7,
+ "quote": "Four seconds from RETRY to GO, and the dog gave my TRIPLE REGRET a 9. Now make the hard dives pay and I'll never leave the raft.",
+ "events": {
+  "badm":  {"fun": 8, "clear": 8, "fair": 7, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 952, "best": 3270},
+  "arch":  {"fun": 9, "clear": 9, "fair": 8, "feel": 8, "funny": 8, "looks": 10, "again": true, "first": 1508, "best": 5350},
+  "fire":  {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 9, "looks": 9, "again": true, "first": 1232, "best": 4035},
+  "kite":  {"fun": 7, "clear": 7, "fair": 6, "feel": 6, "funny": 9, "looks": 9, "again": true, "first": 702, "best": 3162},
+  "penny": {"fun": 8, "clear": 8, "fair": 8, "feel": 8, "funny": 8, "looks": 9, "again": true, "first": 1826, "best": 3480},
+  "dive":  {"fun": 8, "clear": 8, "fair": 8, "feel": 7, "funny": 10, "looks": 9, "again": true, "first": 1416, "best": 4166},
+  "sun":   {"fun": 7, "clear": 8, "fair": 7, "feel": 6, "funny": 10, "looks": 9, "again": false, "first": 776, "best": 2922}
+ },
+ "loved": [
+  "RETRY to control in 242 frames with no card in the way, and TRY AGAIN in the pause menu",
+  "SEEN IT. HALF MARKS in the dive, the kite's five stars and its TRY: lines: variety is the skill, as in the half pipe",
+  "The sparks that close in on a marshmallow: a warning you learn to beat, and PERFECT is +400",
+  "HUMBLE PIE, TALLBOY DOWN, PARTY'S OVER BALLOON: +600 each, and they don't beat shooting straight",
+  "Bonfire, then an album that says STARRING TESS"
+ ],
+ "fix_first": [
+  "Hardest dive pays 22 points more than holding A (p05-salad-59956574)",
+  "Practice never shows your last try or best this sitting (p05-dr-59923509)",
+  "GOING LIMP! HOLD A for seven seconds while holding A (p05-limp-60938674)",
+  "TAP, TAP, TAP RIGHT! is no better than holding RIGHT, and light taps are worse (p05-tap-61281704)",
+  "SPF Colin has nothing to choose once you can squirt and rub (p05-colin-61429803)"
+ ]}

@@ -1,0 +1,26 @@
+{"overall": 8, "vs_cg": 8,
+ "quote": "It put all eight of our names in the credits. Now play some music while I hand over the pad.",
+ "events": {
+  "badm": {"fun": 8, "clear": 7, "fair": 6, "feel": 7, "funny": 9, "looks": 9, "again": true, "first": 79, "best": 2303},
+  "arch": {"fun": 8, "clear": 9, "fair": 8, "feel": 8, "funny": 7, "looks": 9, "again": true, "first": 1200, "best": 3220},
+  "fire": {"fun": 8, "clear": 7, "fair": 7, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 740, "best": 3945},
+  "kite": {"fun": 8, "clear": 7, "fair": 6, "feel": 8, "funny": 9, "looks": 8, "again": true, "first": 288, "best": 3454},
+  "penny": {"fun": 6, "clear": 7, "fair": 5, "feel": 7, "funny": 8, "looks": 9, "again": true, "first": 437, "best": 1904},
+  "dive": {"fun": 9, "clear": 7, "fair": 8, "feel": 8, "funny": 9, "looks": 8, "again": true, "first": 1128, "best": 3492},
+  "sun": {"fun": 8, "clear": 5, "fair": 4, "feel": 7, "funny": 10, "looks": 9, "again": true, "first": 474, "best": 1879}
+ },
+ "loved": [
+  "Credits that star the people who signed up, by name, all 12 of them, ending on SEE YOU NEXT MAY",
+  "REMATCH / 1 EVENT / TITLE after the final table: same crew, no retyping",
+  "HAND THE PAD TO DEV with a lockout, and LET GO OF THE BUTTONS for the masher",
+  "Seven different endings for whoever wandered off (COLIN LEFT! HE WENT FOR A SANDWICH)",
+  "Gord and his frying pan: THE FLAMINGO MOVED",
+  "The medal table ticker, and hiding the last table before the ceremony"
+ ],
+ "fix_first": [
+  "Dead silence on every result and hand-over card after player 1 (p03-m4-22633447)",
+  "Hand-over card never shows tonight's score to beat (p03-m4-21807427)",
+  "Champion revealed in the first frame of the ceremony (p03-two-22136408)",
+  "SPF Colin's lobster wipes the go; half the room zeroes the finale (p03-sun34-22232905)",
+  "No way to end the night early and still get the bonfire (p03-two-22135007)"
+ ]}

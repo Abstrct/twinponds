@@ -1,0 +1,20 @@
+{"overall": 7, "vs_cg": 7,
+ "quote": "Gorgeous, funny, and nearly fair. Then I worked out you can win badminton with RIGHT and a beer.",
+ "events": {
+  "badm":  {"fun": 6, "clear": 7, "fair": 4, "feel": 7, "funny": 7, "looks": 9, "again": true,  "first": 2090, "best": 5780},
+  "arch":  {"fun": 7, "clear": 9, "fair": 9, "feel": 8, "funny": 6, "looks": 9, "again": true,  "first": 5150, "best": 5850},
+  "fire":  {"fun": 6, "clear": 8, "fair": 5, "feel": 7, "funny": 8, "looks": 9, "again": true,  "first": 4090, "best": 4340},
+  "kite":  {"fun": 5, "clear": 7, "fair": 5, "feel": 6, "funny": 6, "looks": 8, "again": false, "first": 1688, "best": 2909},
+  "penny": {"fun": 8, "clear": 8, "fair": 7, "feel": 8, "funny": 8, "looks": 9, "again": true,  "first": 2413, "best": 4516},
+  "dive":  {"fun": 8, "clear": 8, "fair": 9, "feel": 8, "funny": 8, "looks": 9, "again": true,  "first": 2054, "best": 3928},
+  "sun":   {"fun": 6, "clear": 5, "fair": 5, "feel": 6, "funny": 9, "looks": 9, "again": true,  "first": 2691, "best": 3236}},
+ "loved": [
+  "Polar Dive: skill pays, variety pays, luck barely shows (3107-3902 over 12 runs), and a frozen dive pays nothing",
+  "Penny: mashing gets 260, good play 3612, and nothing lazy comes close",
+  "The photo album credits, and TO BEAT: LEON 3265 on the next player's card"],
+ "fix_first": [
+  "p08-badm-34972733 RIGHT plus beer beats placing the shot",
+  "p08-fire-34974358 coughing out is free, so camping ties with dodging",
+  "p08-arch-34975874 gold is routine in archery and out of reach in five events",
+  "p08-kite-34975124 looping on repeat pays as well as real flying",
+  "p08-sun-34977519 nothing shows which patch is missing"]}
