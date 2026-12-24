@@ -4,32 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twin Ponds</title>
-<meta name="description" content="Seven events, two ponds, one A-frame. A Super Nintendo game about the best weekend of the year, playing now on a bedsheet.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080818">
 <link rel="canonical" href="https://twinponds.love/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://twinponds.love/">
 <meta property="og:title" content="Twin Ponds">
-<meta property="og:description" content="Seven events, two ponds, one A-frame. Come and play.">
 <meta property="og:image" content="https://twinponds.love/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The yard at night: badminton playing on a bedsheet strung between two trees, the A-frame lit up behind, friends round a fire.">
+<meta property="og:image:alt" content="A bedsheet strung between two trees at night, with a game about to start on it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@600;800&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header class="yard" id="yard">
+<header class="yard">
   <h1 aria-label="Twin Ponds"></h1>
   <div class="sheet" id="sheet">
-    <a href="play/" id="tap"><img src="img/title.png" width="256" height="224" alt="The title screen: the A-frame at dusk with a fire going"><span>Play</span></a>
+    <a href="play/"><img src="img/title.png" width="256" height="224" alt="The title screen: the A-frame at dusk with a fire going"><span>Play</span></a>
   </div>
   <i class="fire" aria-hidden="true"></i>
   <div class="ground">
@@ -42,129 +40,18 @@
 </header>
 
 <main>
-<section class="intro">
-  <p>Every May 24, the same people turn up at the same A-frame between the same two ponds, and somebody says &ldquo;we should make a game of this.&rdquo; So here it is: a real Super Nintendo game, for one to twelve friends, about the best weekend of the year.</p>
-</section>
-
-<section class="events" aria-labelledby="events-h">
-  <h2 id="events-h">Seven events, all within shouting distance</h2>
-  <div class="where">
-    <div class="map" id="map"><img src="img/map.png" width="256" height="158" alt="The property from the air: the A-frame in the middle with a pond on either side"><i id="spot"></i></div>
-    <div class="list" id="list">
-      <button type="button" data-e="badm" data-x="129" data-y="127">Backyard badminton</button>
-      <button type="button" data-e="arch" data-x="47" data-y="66">Meadow archery</button>
-      <button type="button" data-e="fire" data-x="160" data-y="97">Smoke follows you</button>
-      <button type="button" data-e="kite" data-x="222" data-y="16">Go fly a kite</button>
-      <button type="button" data-e="penny" data-x="149" data-y="110">Penny vs black flies</button>
-      <button type="button" data-e="dive" data-x="194" data-y="107">Polar dive</button>
-      <button type="button" data-e="sun" data-x="107" data-y="105">SPF Colin</button>
-    </div>
-    <figure class="clip">
-      <img id="clip" src="img/badm.png" width="256" height="224" alt="Backyard badminton being played">
-      <figcaption id="say" aria-live="polite"></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="crew" aria-labelledby="crew-h">
-  <div class="wrap">
-  <h2 id="crew-h">Pick who you are</h2>
-  <p>Twenty-four of the gang are in here, by what they were wearing. There are no real names on the board. You sign your own in the guest book.</p>
-  <ul>
-    <li><i class="face" style="--c:0;--r:0"></i><b>Straw hat</b><span>Arms crossed. Wood split.</span></li>
-    <li><i class="face" style="--c:1;--r:0"></i><b>Pink shades</b><span>Shirt visible from space.</span></li>
-    <li><i class="face" style="--c:2;--r:0"></i><b>Strummer</b><span>Knows one more song.</span></li>
-    <li><i class="face" style="--c:3;--r:0"></i><b>Home hoodie</b><span>Says it on the front.</span></li>
-    <li><i class="face" style="--c:4;--r:0"></i><b>Cream cap</b><span>Has seen a few May 24s.</span></li>
-    <li><i class="face" style="--c:5;--r:0"></i><b>Big beard</b><span>Black flies live in there.</span></li>
-    <li><i class="face" style="--c:6;--r:0"></i><b>Specs</b><span>Reads the rules. Aloud.</span></li>
-    <li><i class="face" style="--c:7;--r:0"></i><b>Bush hat</b><span>The hat has a permit.</span></li>
-    <li><i class="face" style="--c:0;--r:1"></i><b>Backwards</b><span>Smashes first, asks later.</span></li>
-    <li><i class="face" style="--c:1;--r:1"></i><b>Bandana</b><span>Number 50. Always.</span></li>
-    <li><i class="face" style="--c:2;--r:1"></i><b>Bucket hat</b><span>Full brim. No rush.</span></li>
-    <li><i class="face" style="--c:3;--r:1"></i><b>Ponytail</b><span>Draws a mean bow.</span></li>
-    <li><i class="face" style="--c:4;--r:1"></i><b>Topknot</b><span>Shades up. Game on.</span></li>
-    <li><i class="face" style="--c:5;--r:1"></i><b>Cool shades</b><span>Poppy on. Smile on.</span></li>
-    <li><i class="face" style="--c:6;--r:1"></i><b>Camo cap</b><span>You never saw this hat.</span></li>
-    <li><i class="face" style="--c:7;--r:1"></i><b>The Bob</b><span>Dances before the song.</span></li>
-    <li><i class="face" style="--c:0;--r:2"></i><b>Wet hair</b><span>First one in the pond.</span></li>
-    <li><i class="face" style="--c:1;--r:2"></i><b>Army cap</b><span>Points at the bullseye.</span></li>
-    <li><i class="face" style="--c:2;--r:2"></i><b>Mint toque</b><span>Toque stays on till July.</span></li>
-    <li><i class="face" style="--c:3;--r:2"></i><b>Axe arm</b><span>Who ordered kindling?</span></li>
-    <li><i class="face" style="--c:4;--r:2"></i><b>Mop top</b><span>Ready in the good chair.</span></li>
-    <li><i class="face" style="--c:5;--r:2"></i><b>Green cap</b><span>Thinking. Do not disturb.</span></li>
-    <li><i class="face" style="--c:6;--r:2"></i><b>Silver bun</b><span>Laugh carries both ponds.</span></li>
-    <li><i class="face" style="--c:7;--r:2"></i><b>SPF 100</b><span>You know what's coming.</span></li>
-  </ul>
-  </div>
-</section>
-
-<section class="tape" aria-labelledby="tape-h">
-  <div class="deck">
-    <h2 id="tape-h">The mixtape</h2>
-    <p>All twelve tunes from the game. Each one is nearly a song from our weekends. If you can&rsquo;t place it, the photo album at the end of the game says who it&rsquo;s after.</p>
-    <div class="cassette" id="cassette"><img src="img/tape.png" width="144" height="92" alt="A cassette labelled May 24"><i></i><i></i></div>
-    <div class="play">
-      <button class="btn" id="tplay" type="button">Play the tape</button>
-      <label><span id="tnow" aria-live="polite">Side A, from the top</span><input id="tseek" type="range" min="0" max="1000" value="0" aria-label="Place in the tune" disabled></label>
+  <div class="tape">
+    <button class="cassette" id="cassette" type="button" tabindex="-1" aria-hidden="true"><img src="img/tape.png" width="144" height="92" alt=""><i></i><i></i></button>
+    <div class="deck" role="group" aria-label="The mixtape">
+      <button class="btn dim" id="back" type="button" aria-label="Previous tune"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+      <button class="btn" id="tplay" type="button" aria-label="Play"><svg viewBox="0 0 16 16"><path class="go" d="M4 2v12l10-6z"/><path class="rest" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+      <button class="btn dim" id="next" type="button" aria-label="Next tune"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
     </div>
   </div>
-  <div class="sides" id="tunes">
-    <div><h3>Side A</h3>
-      <ol>
-        <li><a href="music/01.m4a"><b>Wheat Kin</b> <span>Title screen</span></a></li>
-        <li><a href="music/02.m4a"><b>Wagon Heel</b> <span>Menus</span></a></li>
-        <li><a href="music/03.m4a"><b>El Birdio</b> <span>Badminton</span></a></li>
-        <li><a href="music/04.m4a"><b>The Arrows Are Dead</b> <span>Archery</span></a></li>
-        <li><a href="music/05.m4a"><b>Wish You Were Smoke-Free</b> <span>Campfire</span></a></li>
-        <li><a href="music/06.m4a"><b>High and Not Dry</b> <span>Kite</span></a></li>
-      </ol>
-    </div>
-    <div><h3>Side B</h3>
-      <ol start="7">
-        <li><a href="music/07.m4a"><b>Hide Yo Flies</b> <span>Penny</span></a></li>
-        <li><a href="music/08.m4a"><b>O-Freeze-Lia</b> <span>Polar dive</span></a></li>
-        <li><a href="music/09.m4a"><b>Too Pale for Everyone</b> <span>Sunscreen</span></a></li>
-        <li><a href="music/10.m4a"><b>Decent Times</b> <span>Medals</span></a></li>
-        <li><a href="music/11.m4a"><b>The Old A-Frame</b> <span>Bonfire</span></a></li>
-        <li><a href="music/12.m4a"><b>Brief Chapter</b> <span>Photo album</span></a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="signs" aria-labelledby="signs-h">
-  <div>
-    <h2 id="signs-h">Proudly sponsored</h2>
-    <p>Everyone plays in a sponsor&rsquo;s jersey. None of these companies have been asked, paid or told.</p>
-  </div>
-  <ul>
-    <li><img src="img/sign_off.png" width="80" height="32" alt="Off!"></li>
-    <li><img src="img/sign_steamwhistle.png" width="80" height="32" alt="Steam Whistle"></li>
-    <li><img src="img/sign_fireball.png" width="80" height="32" alt="Fireball"></li>
-    <li><img src="img/sign_belmonts.png" width="80" height="32" alt="Belmonts"></li>
-    <li><img src="img/sign_martin.png" width="80" height="32" alt="Martin &amp; Co"></li>
-    <li><img src="img/sign_kaboom.png" width="80" height="32" alt="Kaboom"></li>
-    <li><img src="img/sign_reynolds.png" width="80" height="32" alt="Reynolds"></li>
-    <li><img src="img/sign_nuts.png" width="80" height="32" alt="Nuts.com"></li>
-    <li><img src="img/sign_redbull.png" width="80" height="32" alt="Red Bull"></li>
-  </ul>
-</section>
-
-<section class="round" aria-labelledby="round-h">
-  <h2 id="round-h">One controller, going round the fire</h2>
-  <div class="cols">
-    <p>Take turns. All seven events run about 35 minutes with four of you, or an hour and 45 with twelve. There are medals after each one. Then comes the bonfire, the podium and the photo album.</p>
-    <p>Got two gamepads? Plug in both, and a friend can take the far side of the badminton net. Your best scores stay on the cabin wall in this browser.</p>
-    <p>It&rsquo;s a real cartridge game, so it runs in any SNES emulator, or on the console itself with a flash cart. <a href="twin_ponds.sfc" download>Download the game (4&nbsp;MB)</a></p>
-  </div>
-</section>
+  <a class="cart" href="twin_ponds.sfc" download="Twin Ponds.sfc"><img src="img/cart.png" width="144" height="96" alt=""><span class="btn">Download</span></a>
 </main>
 
-<footer class="ponds">
-  <p>Every dog here tied for best dog.</p>
-  <p class="fine">The game plays through <a href="https://www.snes9x.com/">Snes9x</a> (<a href="play/snes9x-license.txt">license</a>).</p>
-</footer>
+<footer class="ponds"></footer>
 
 <script src="site.js"></script>
 </body>

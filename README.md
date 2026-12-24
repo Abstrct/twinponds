@@ -65,8 +65,9 @@ Every event's card shows its buttons. Every event has a trick or three that the 
 
 ## The website
 
-`web/` is https://twinponds.love: the yard at night with the game playing on a bedsheet, a full-screen player for phones and
-gamepads (`web/play/`), a mixtape of the twelve tunes, and the ROM to download. Every push to `main` puts it online
+`web/` is https://twinponds.love: the yard at night with the game playing on a bedsheet, a mixtape of the twelve tunes, a
+cartridge to download, and a full-screen player for phones and gamepads (`web/play/`). It says almost nothing on purpose, so the
+game stays a surprise, and it never lets the title screen run on to its demos. Every push to `main` puts it online
 (`.github/workflows/pages.yml`).
 
 ```
@@ -77,7 +78,7 @@ make webcore    # rebuilds the player's emulator (Snes9x, needs Emscripten)
 
 GitHub doesn't build the ROM; the site carries the one that was tested, and `tools/web/check.py` stops the deploy if it and
 the player's `game.json` don't match. `tools/web/stamp.py` then marks the site's code
-with a version, so nobody gets a new page with old styles just after an update. The clips of the seven events are recorded by `tools/web/clips.py`. To look at the
+with a version, so nobody gets a new page with old styles just after an update. To look at the
 site here: `python3 -m http.server 8644 --directory web`.
 
 To go live the first time, on GitHub: Settings, Pages, set Source to GitHub Actions, and Custom domain to `twinponds.love`.

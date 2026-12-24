@@ -8,6 +8,7 @@
   mosaic_sh is $33 while the pause box is up;
 - the guest book's letter grid, so a keyboard or a phone can type the name;
 - the line that says the last table is up, for the SHARE button;
+- the title screen's idle clock (after 20 seconds the game shows itself off);
 - the ROM's hash, which the page puts on the ROM's URL;
 - for each event, the buttons on its sign and what they do (tools/art_cards.py KEYS),
   so the page says what the sign says and nothing more.
@@ -48,14 +49,21 @@ for e in order:
             labels.update({p: words for p in parts})
     events.append({'id': e, 'name': name[e], 'lit': lit, 'labels': labels})
 
-# the guest book (src/register.s): its cursor and length are the first bytes of the module's BSS
-bss = re.search(r'^\.segment "BSS"\n(.*?)^\.segment', reg, re.M | re.S).group(1)
-off, var = 0, {}
-for n, size in re.findall(r'^(\w+):\s*\.res\s+(\w+)', bss, re.M):
-    var[n] = off
-    off += int(size) if size.isdigit() else int(re.search(rf'^{size}\s*=\s*(\d+)', reg, re.M).group(1))
-base = int(re.search(r'^BSS\s+([0-9A-F]{6})\s', mapfile, re.M).group(1), 16)
-base += int(re.search(r'^register\.o:\n(?:\s+\w+\s+Offs=.*\n)*?\s+BSS\s+Offs=([0-9A-F]+)', mapfile, re.M).group(1), 16)
+
+def module(name):
+    """where src/NAME.s keeps its own variables (its BSS), which the map doesn't list one by one"""
+    text = src('src/%s.s' % name)
+    bss = re.search(r'^\.segment "BSS"\n(.*?)^\.segment', text, re.M | re.S).group(1)
+    at = int(re.search(r'^BSS\s+([0-9A-F]{6})\s', mapfile, re.M).group(1), 16)
+    at += int(re.search(rf'^{name}\.o:\n(?:\s+\w+\s+Offs=.*\n)*?\s+BSS\s+Offs=([0-9A-F]+)', mapfile, re.M).group(1), 16)
+    var = {}
+    for n, size in re.findall(r'^(\w+):\s*\.res\s+(\w+)', bss, re.M):
+        var[n] = at
+        at += int(size) if size.isdigit() else int(re.search(rf'^{size}\s*=\s*(\d+)', text, re.M).group(1))
+    return var
+
+
+var = module('register')                 # the guest book
 hints = re.findall(r'^str_name_hint2?:\s*\.byte\s+"([^"]*)"', reg, re.M)
 hint = os.path.commonprefix(hints)
 assert len(hints) == 2 and len(hint) >= 6, hints
@@ -65,9 +73,10 @@ data = {
     # the page fetches the ROM as ?v=<this>, so a cached ROM never meets another ROM's addresses
     'rom': hashlib.sha1(open(rom, 'rb').read()).hexdigest()[:12],
     'ram': {s: addr(s) for s in ('pause_ok', 'event_idx', 'demo_on', 'mosaic_sh', 'txt_map')},
+    'idle': module('title')['t_idle'],   # frames nobody has touched the title: the page holds it back, so no demo gives the game away
     'pause_mosaic': 0x33,
     'name_entry': {
-        'cx': base + var['r_cx'], 'cy': base + var['r_cy'], 'len': base + var['r_len'], 'name': base + var['r_name'],
+        'cx': var['r_cx'], 'cy': var['r_cy'], 'len': var['r_len'], 'name': var['r_name'],
         'grid': grid, 'cols': 13,
         'max': int(re.search(r'^name_add:\n\s+pha\n\s+lda r_len\n\s+cmp #(\d+)', reg, re.M).group(1)),
         'row': int(re.search(r'PRINTC (\d+), TP_GREY, str_name_hint\n', reg).group(1)), 'text': hint,

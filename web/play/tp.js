@@ -496,7 +496,8 @@ function frame() {
   pushAudio(M, n);
   frames++;
   if ((frames & 3) === 0) {
-    const c = readCtx(M.HEAPU8.subarray(M._tp_wram(), M._tp_wram() + 0x2000));
+    const ram = M.HEAPU8.subarray(M._tp_wram(), M._tp_wram() + 0x2000), c = readCtx(ram);
+    if (ram[game.idle + 1] > 1) ram[game.idle + 1] = 0;    // left alone, the title goes on to show the events off: here they stay a surprise
     if (!sameCtx(c, ctx)) { ctx = c; refreshLabels(); }
   }
   if (frames % 120 === 0) saveSram(M);
@@ -714,8 +715,7 @@ function renderSettings() {
     <h3>Keys</h3><p>Click one, then press the key you want.</p>
     <div class="keys">${keysRows}</div>
     <div class="opt"><button data-s="reset-keys">Put the keys back</button></div>
-    <p class="note">Gamepads work too, laid out like the SNES pad: B at the bottom, A on the right. Plug in a second for the far side
-    of the badminton net. F is full screen and M is sound.</p>`;
+    <p class="note">Gamepads work too, laid out like the SNES pad: B at the bottom, A on the right. Plug in a second for two players. F is full screen and M is sound.</p>`;
   body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
     const s = b.dataset.s;
     if (s === 'sound') setSound(!settings.sound);

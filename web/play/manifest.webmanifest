@@ -1,7 +1,6 @@
 {
   "name": "Twin Ponds",
   "short_name": "Twin Ponds",
-  "description": "Seven events, two ponds, one A-frame.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
