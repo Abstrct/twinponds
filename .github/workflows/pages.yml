@@ -30,6 +30,8 @@ jobs:
           if git ls-files | grep -iE '\.(heic|jpe?g|mov|mp4)$|^Memories/|^property/|^art/src/'; then
             echo "::error::These are private and must not be in the repository."; exit 1
           fi
+      - name: Give the site's code its version, so no browser mixes old files with new
+        run: python3 tools/web/stamp.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

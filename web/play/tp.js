@@ -15,6 +15,7 @@ const NAMES = ['UP', 'DOWN', 'LEFT', 'RIGHT', 'A', 'B', 'X', 'Y', 'START', 'SELE
 const params = new URLSearchParams(location.search);
 const EMBED = params.has('embed');
 const ROM_URL = '../twin_ponds.sfc';
+const VER = new URL(document.currentScript.src).search;      // ?v=... once deployed (tools/web/stamp.py): core.wasm and audio.js go with this file
 const store = {
   get(k, d) { try { const v = localStorage.getItem('tp:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('tp:' + k, JSON.stringify(v)); } catch (e) {} },
@@ -367,7 +368,7 @@ async function startAudio() {
     if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iOS: play with the ringer off
     actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     actx.resume().catch(() => {});
-    await actx.audioWorklet.addModule('audio.js');
+    await actx.audioWorklet.addModule('audio.js' + VER);
     node = new AudioWorkletNode(actx, 'tp-audio', { outputChannelCount: [2], processorOptions: { inRate } });
     gain = actx.createGain();
     gain.gain.value = settings.sound ? 1 : 0;
@@ -527,7 +528,7 @@ async function boot() {
     // game.json first (never stale): it names the ROM it was made from
     const gameData = fetch('game.json', { cache: 'no-cache' }).then(r => r.json());
     const [mod, gd, rom] = await Promise.all([
-      TPCore({ locateFile: f => f }),
+      TPCore({ locateFile: f => f + VER }),
       gameData,
       gameData.then(g => fetch(ROM_URL + '?v=' + g.rom)).then(r => { if (!r.ok) throw new Error('ROM ' + r.status); return r.arrayBuffer(); }),
     ]);

@@ -76,7 +76,8 @@ make webcore    # rebuilds the player's emulator (Snes9x, needs Emscripten)
 ```
 
 GitHub doesn't build the ROM; the site carries the one that was tested, and `tools/web/check.py` stops the deploy if it and
-the player's `game.json` don't match. The clips of the seven events are recorded by `tools/web/clips.py`. To look at the
+the player's `game.json` don't match. `tools/web/stamp.py` then marks the site's code
+with a version, so nobody gets a new page with old styles just after an update. The clips of the seven events are recorded by `tools/web/clips.py`. To look at the
 site here: `python3 -m http.server 8644 --directory web`.
 
 To go live the first time, on GitHub: Settings, Pages, set Source to GitHub Actions, and Custom domain to `twinponds.love`.
