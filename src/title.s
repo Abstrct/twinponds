@@ -640,10 +640,10 @@ str_s5: .byte "HIGH AND NOT DRY", 0
 str_a5: .byte "AFTER RADIOHEAD", 0
 str_s6: .byte "HIDE YO FLIES", 0
 str_a6: .byte "AFTER A LOCAL NEWS CLIP", 0
-str_s7: .byte "COLDPATRA", 0
+str_s7: .byte "O-FREEZE-LIA", 0
 str_a7: .byte "AFTER THE LUMINEERS", 0
 str_s8: .byte "TOO PALE FOR EVERYONE", 0
-str_a8: .byte "AFTER COLLEGE HUMOUR", 0
+str_a8: .byte "AFTER BREAK.COM", 0
 str_s9: .byte "DECENT TIMES", 0
 str_a9: .byte "AFTER MARCY PLAYGROUND", 0
 str_s10: .byte "THE OLD A-FRAME", 0

@@ -253,6 +253,27 @@ def strum_minor():
     return string([(p, a, s, .16, .95, .55) for p, a, s in ps], 2816, u, seed=9, noise=.1, noise_len=260), 2816
 
 
+def radio():
+    """A guitar on a car radio: a close major chord (4:5:6:8, 128 samples a
+    cycle at the root) through a little overdriven speaker with no bottom to
+    it. Over E, G or A in the bass, a G chord is Em7, G and A7sus4: the same
+    two fingers never leave the strings."""
+    u, atk = 512, 1536
+    ps = [(u / 4, 1, 0, .14, .7, .5), (u / 5, .9, 90, .14, .7, .5), (u / 6, .9, 170, .14, .7, .5), (u / 8, .9, 250, .14, .7, .5)]
+    x = string(ps, atk, u, seed=9, noise=.12, noise_len=160, peak=1.0)
+
+    def speaker(y, step):                           # frequencies as heard with the root at G3
+        F = np.fft.rfft(y)
+        f = np.arange(len(F)) * step
+        return np.fft.irfft(F * (f / 420) ** 2 / (1 + (f / 420) ** 2) / (1 + (f / 3400) ** 4), len(y))
+    y = np.tanh(1.8 * x)
+    ring = speaker(y[-u:], 196 / 4)                 # the loop on its own closes exactly
+    lead = speaker(np.concatenate([y, np.tile(y[-u:], 2)]), 196 / 4 * u / (atk + 3 * u))[:atk]
+    k = np.clip((np.arange(atk) - (atk - u)) / u, 0, 1)
+    lead = lead * (1 - k) + np.resize(ring, atk) * k  # atk is whole turns of the loop
+    return norm(np.concatenate([lead, ring]), 16000), atk
+
+
 def crunch():
     """A fuzzy power chord, 128 samples a cycle at the root: root, fifth and
     octave into the same overdriven amp."""
@@ -291,6 +312,14 @@ def piano():
     burst[n:] = 0
     x += .2 * fft_filter(burst, 500, 6000) * np.abs(x).max()
     return norm(x, 15000), n
+
+
+def block():
+    """Both hands on the pub piano: a whole major chord (4:5:6:8) at once.
+    With its fifth-below or its relative minor in the bass it's three chords."""
+    u = 512
+    ps = [(u / 4, 1, 0, .12, .8, .9), (u / 5, .8, 12, .12, .8, .9), (u / 6, .8, 20, .12, .8, .9), (u / 8, .7, 30, .12, .8, .9)]
+    return string(ps, 1024, u, seed=5, noise=.25, noise_len=60, peak=15500), 1024
 
 
 def reeds():
@@ -524,7 +553,10 @@ def sample_list():
         ('STRUM',) + strum_major(),
         ('STRUMM',) + strum_minor(),
         ('CRUNCH',) + crunch(),
+        ('RADIO',) + radio(),
+        ('ROBO', vowel(((520, 160, 1), (1500, 260, 1.3), (2500, 300, .9)), f0=220, tilt=.45), 0),
         ('PIANO',) + piano(),
+        ('BLOCK',) + block(),
         ('REEDS',) + reeds(),
         ('KICK', kick(), None),
         ('SNARE', snare(), None),
@@ -602,6 +634,7 @@ INST = {
     'mute':    ('CRUNCH', 128, 0xFF, 0xF6, 0x34, 0),  # palm muted
     'piano':   ('PIANO',  32, 0xFF, 0xEE, 0x4C, 0),
     'honky':   ('PIANO',  32, 0xFF, 0xF3, 0x50, 0),   # short, stompy
+    'block':   ('BLOCK', 128, 0xFF, 0xF2, 0x54, 0),   # both hands, stomping
     'harp':    ('REEDS',  32, 0xFB, 0xE4, 0x36, 2),   # harmonica
     'pad':     ('REEDS',  32, 0xF6, 0xE4, 0x20, 0),   # accordion, breathed in
     'fiddle':  ('FIDDLE', 64, 0xFB, 0xE5, 0x42, 3),
@@ -614,24 +647,34 @@ INST = {
     'tunee':   ('EE',     64, 0xFE, 0xE6, 0x3C, 0),
     'brass':   ('BRASS',  64, 0xFB, 0xE6, 0x36, 1),
     'stab':    ('BRASS',  64, 0xFD, 0xF1, 0x3A, 0),
+    # the tune itself: plain chip voices that hold their notes, always on top
+    'chip':    ('SQ25',   32, 0xEE, 0xCC, 0x58, 2),
+    'chip2':   ('SQ50',   32, 0xEE, 0xCC, 0x4C, 2),
+    'high':    ('TRI',    32, 0xED, 0xCA, 0x7F, 3),   # a falsetto
+    'robo':    ('ROBO',   64, 0xFF, 0xEE, 0x74, 0),   # talks on one note
+    'radio':   ('RADIO', 128, 0xFF, 0xF0, 0x44, 0),   # a guitar on the car radio
+    'ring':    ('GUITAR', 64, 0xFF, 0xEB, 0x54, 0),   # an open string left alone
     'lead':    ('BRASS',  64, 0xFD, 0xE4, 0x3C, 3),   # an electric guitar, singing
 }
 INST_ID = {n: i for i, n in enumerate(INST)}
 TUNE = {128: 0, 64: 1, 32: 2}
 CHORD_INST = {'strum': (0, 7, 12, 16, 19, 24), 'chick': (0, 7, 12, 16, 19, 24),
               'strumm': (0, 7, 12, 15, 19, 24), 'chickm': (0, 7, 12, 15, 19, 24),
-              'crunch': (0, 7, 12), 'mute': (0, 7, 12)}
+              'crunch': (0, 7, 12), 'mute': (0, 7, 12), 'radio': (0, 4, 7, 12), 'block': (0, 4, 7, 12)}
 
 
-def gain(vol):
-    return max(1, round(vol * GAIN)) if vol else 0
+BAND = 0.88         # the music against the effects: a chomp or a thwack has to cut through it
+
+
+def gain(vol, k=1):
+    return max(1, round(vol * GAIN * k)) if vol else 0
 
 
 def instruments():
     data = bytearray()
     for name, (smp, period, ad1, ad2, vol, vib) in INST.items():
         assert 0 < vol < 128, name
-        data += bytes((SRC[smp], ad1, ad2, gain(vol), TUNE[period], vib, 0, 0))
+        data += bytes((SRC[smp], ad1, ad2, gain(vol, BAND), TUNE[period], vib, 0, 0))
     out('instruments.bin', data)
 
 
@@ -757,7 +800,7 @@ def sfx_tables():
     """The effect rows and scripts, the drum rows, and each song's master
     volume, as assembly for audio.s."""
     period = {s[0]: len(s[1]) - (s[2] or 0) for s in SAMPLES if s[2] is not None}
-    period.update(BASS=64, WOW=64, GUITAR=64, STRUM=128, STRUMM=128, CRUNCH=128, PIANO=32, REEDS=32)
+    period.update(BASS=64, WOW=64, GUITAR=64, STRUM=128, STRUMM=128, CRUNCH=128, RADIO=128, BLOCK=128, PIANO=32, REEDS=32)
     rows, scripts = [], []
     frames = {}
     for name, fx in SFX.items():
@@ -796,10 +839,10 @@ def sfx_tables():
     t += ['sfx_scripts:'] + scripts + ['drum_tab:']
     for d, (smp, hz, ad1, ad2, vol) in DRUMS.items():
         if smp is None:
-            t.append('    .byte $FF, $%02X, 0, 0, $%02X, $%02X, $%02X, 0   ; %s' % (hz, ad1, ad2, gain(vol), d))
+            t.append('    .byte $FF, $%02X, 0, 0, $%02X, $%02X, $%02X, 0   ; %s' % (hz, ad1, ad2, gain(vol, BAND), d))
         else:
             t.append('    .byte %d, 0\n    .word %d\n    .byte $%02X, $%02X, $%02X, 0   ; %s' % (
-                SRC[smp], round(hz * 4096 / RATE), ad1, ad2, gain(vol), d))
+                SRC[smp], round(hz * 4096 / RATE), ad1, ad2, gain(vol, BAND), d))
     return t, frames
 
 
