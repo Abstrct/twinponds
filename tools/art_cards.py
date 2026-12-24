@@ -1,7 +1,8 @@
 """The sign before every turn: one cedar board per event, drawn whole. The name
-in big letters, the goal, a SNES pad with the parts this event uses in colour,
-and what each of them does. cards.s event_card lays it over the scene and only
-writes what changes: who is up, the record, the medal lines, the prompt.
+in big letters, the goal, and a SNES pad with a line from each button this event
+uses to one word that says what it does. cards.s event_card lays it over the
+scene and only writes what changes: who is up, the record, the medal lines, the
+prompt.
 
 It lives on the text layer (2 bits a pixel), so a cell has three colours:
 CARD_PAL below replaces the text palettes while the sign is up. Its tiles go in
@@ -21,15 +22,15 @@ SRC = os.path.join(HERE, '..', 'src')
 EVENTS = ['badm', 'arch', 'fire', 'kite', 'penny', 'dive', 'sun']
 NAME = dict(badm='BACKYARD BADMINTON', arch='MEADOW ARCHERY', fire='SMOKE FOLLOWS YOU', kite='GO FLY A KITE',
             penny='PENNY VS BLACK FLIES', dive='POLAR DIVE', sun='SPF COLIN')
-# (d-pad arms or buttons, what they do): two to a line
+# d-pad arms or a button -> one word, 7 letters at most (the details are coached during play)
 KEYS = dict(
-    badm=[('LR', 'MOVE'), ('A', 'SWING'), ('B', 'JUMP'), ('X', 'SIP BEER')],
-    arch=[('UDLR', 'AIM'), ('A', 'HOLD+LET GO')],
-    fire=[('LR', 'WALK ROUND'), ('A', 'HOLD: ROAST'), ('B', 'RABBITS!')],
-    kite=[('LR', 'STEER'), ('A', 'REEL'), ('B', 'LET OUT')],
-    penny=[('ULR', 'RUN, AIM UP'), ('A', 'CHOMP'), ('B', 'JUMP')],
-    dive=[('LR', 'SPIN'), ('A', 'JUMP+TUCK'), ('BXY', 'TRICKS')],
-    sun=[('UDLR', 'AIM'), ('A', 'SQUIRT'), ('B', 'RUB IN')])
+    badm={'LR': 'MOVE', 'X': 'DRINK', 'A': 'SWING', 'B': 'JUMP'},
+    arch={'UDLR': 'AIM', 'A': 'SHOOT'},
+    fire={'LR': 'WALK', 'A': 'ROAST', 'B': 'RABBITS'},
+    kite={'LR': 'STEER', 'A': 'REEL IN', 'B': 'LET OUT'},
+    penny={'LR': 'RUN', 'A': 'CHOMP', 'B': 'JUMP'},
+    dive={'LR': 'SPIN', 'X': 'STAR', 'A': 'JUMP', 'B': 'TWIST', 'Y': 'PIKE'},
+    sun={'UDLR': 'AIM', 'A': 'SQUIRT', 'B': 'RUB IN'})
 TILE0, NTILES = 384, 128
 W, H = 256, 208                                      # rows 0-25 of the text layer
 
@@ -37,11 +38,11 @@ BOARD, DARK, PAD = '#4c2a14', '#1c0e0c', '#d4d0dc'
 WHITE, YELLOW, BODY, PURPLE, GREEN, GREY, ORANGE, LAVENDER = range(8)
 CARD_PAL = {WHITE: ('#fcf4dc', DARK, BOARD), YELLOW: ('#fcd850', DARK, BOARD), GREEN: ('#a4e870', DARK, BOARD),
             GREY: (PAD, DARK, BOARD), ORANGE: ('#f09838', DARK, BOARD),
-            BODY: (PAD, '#2c2438', '#a098b4'), PURPLE: ('#fcd850', '#2c2438', PAD), LAVENDER: ('#fcd850', '#2c2438', PAD)}   # lit buttons are gold, on the pad and in the list
+            BODY: (PAD, DARK, '#a098b4'), PURPLE: ('#fcd850', DARK, PAD), LAVENDER: ('#fcf4dc', DARK, DARK)}   # (the last: words on the dark panel)
 
-TINY = dict(T='### .#. .#. .#. .#.', W='#.# #.# #.# ### #.#', I='# # # # #', N='##. #.# #.# #.# #.#', P='##. #.# ##. #.. #..',
-            O='### #.# #.# #.# ###', D='##. #.# #.# #.# ##.', S='.## #.. .#. ..# ##.',
-            A='.#. #.# ### #.# #.#', B='##. #.# ##. #.# ##.', X='#.# #.# .#. #.# #.#', Y='#.# #.# .#. .#. .#.')
+# what a cell of the panel can hold: its palette, and which of that palette's colours each of these is
+GOLD_, DARK_, PAD_, SHADE_, ORANGE_, BOARD_ = range(6)
+MIX = [(PURPLE, {GOLD_: 1, DARK_: 2, PAD_: 3}), (BODY, {PAD_: 1, DARK_: 2, SHADE_: 3}), (ORANGE, {ORANGE_: 1, DARK_: 2, BOARD_: 3})]
 
 
 class Sign:
@@ -108,123 +109,102 @@ class Sign:
             if c != ' ':
                 self.font[row, col + i] = (ord(c) - 32 + 128) | pal << 10 | 0x2000
 
-    def tiny(self, s, x, y, col):
-        for ch in s:
-            if ch == ' ':
-                x += 3
-                continue
-            g = TINY[ch].split()
-            for r, l in enumerate(g):
-                for c, v in enumerate(l):
-                    if v == '#':
-                        self.a[y + r, x + c] = col
-            x += len(g[0]) + 1
-        return x
-
-    # ---- the pad, 22 x 8 cells
-    def pad(self, col, row, lit):
-        ox, oy, PW, PH = col * 8, row * 8, 176, 64
-        y, x = np.mgrid[0:PH, 0:PW] + .5
-        lobe = lambda r: np.minimum(np.hypot(x - 32, y - 34), np.hypot(x - 144, y - 34)) <= r
-        body = lambda k: lobe(29.6 - k) | ((x > 32) & (x < 144) & (y > 8 + k) & (y < 55 - k + 3 * np.cos((x - 88) / 56 * np.pi) * -1 - 2))
-        # shoulder buttons peep over the top
-        sh = lambda k: (np.minimum(np.hypot(x - 34, y - 34), np.hypot(x - 142, y - 34)) <= 33.4 - k) & (y < 14) & (np.abs(np.where(x < 88, x - 34, x - 142)) < 21 - k)
-        kind = np.full((PH, PW), -1)                  # -1 wood, 0 outline, 1 body, 2 shade
-        kind[sh(0)] = 0
-        kind[sh(1)] = 2
-        kind[body(0)] = 0
-        kind[body(1)] = 1
-        # select and start
-        for sx in (72, 90):
-            for i, (l, r) in enumerate(((6, 9), (4, 10), (2, 9), (1, 7), (1, 4))):
-                kind[33 + i, sx + l:sx + r + 1] = 0
-        A = self.a[oy:oy + PH, ox:ox + PW]
-        cell = {}
-        for ty in range(8):
-            for tx in range(22):
-                k = kind[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
-                if (k == -1).all():
-                    continue
-                edge = (k == -1).any()
-                self.p[row + ty, col + tx] = GREY if edge else BODY
-                q = A[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
-                for v, c in ((0, 2), (1, 1), (2, 1 if edge else 3)):
-                    q[k == v] = c
-                q[k == -1] = np.where(q[k == -1] == 0, 3, q[k == -1])
-                cell[tx, ty] = edge
-        self.tiny('TWIN PONDS', ox + 69, oy + 19, 3)
-        # d-pad: each arm two cells square
-        arms = dict(U=(3, 1), D=(3, 5), L=(1, 3), R=(5, 3), C=(3, 3))
-        for k, (tx, ty) in arms.items():
-            on = k in lit or (k == 'C' and set(lit) & set('UDLR'))
-            q = A[ty * 8:ty * 8 + 16, tx * 8:tx * 8 + 16]
-            self.p[row + ty:row + ty + 2, col + tx:col + tx + 2] = PURPLE if on else BODY
-            q[:] = 1 if on else 2
+    # ---- the pad on its dark panel (cells 2-29 x 7-18), and a line from each button to its word
+    def controls(self, keys):
+        k = np.full((H, W), -1)
+        y, x = np.mgrid[0:H, 0:W] + .5
+        lit = ''.join(keys)
+        # the panel, let into the board
+        x0, y0, x1, y1 = 16, 56, 240, 152
+        cx, cy = np.clip(x, x0 + 6, x1 - 6), np.clip(y, y0 + 6, y1 - 6)
+        d = 6 - np.hypot(x - cx, y - cy)
+        d = np.where((x == cx) | (y == cy), np.minimum.reduce([x - x0, x1 - x, y - y0, y1 - y]), d)
+        k[y0:y1, x0:x1] = BOARD_
+        k[d > 0] = DARK_
+        k[(d > 1) & (d <= 2)] = ORANGE_
+        # the pad: two round ends, a bridge, and the shoulder buttons peeping over the top
+        LX, RX, CY = 56, 128, 100
+        lobe = lambda r: np.minimum(np.hypot(x - LX, y - CY), np.hypot(x - RX, y - CY)) <= r
+        mid = (x > LX) & (x < RX)
+        body = lambda e: lobe(29.6 - e) | mid & (y > CY - 26 + e) & (y < CY + 19 - e - 3 * np.cos((x - 92) / 36 * np.pi))
+        sh = lambda e: (np.minimum(np.hypot(x - LX - 1, y - CY), np.hypot(x - RX + 1, y - CY)) <= 33.4 - e) & (y < CY - 20) & (
+            np.abs(np.where(x < 92, x - LX - 1, x - RX + 1)) < 20 - e)
+        k[sh(1)] = SHADE_
+        k[body(0)] = DARK_
+        k[body(1)] = PAD_
+        for sx in (82, 95):                           # select and start
+            for i, (l, r) in enumerate(((4, 7), (2, 8), (0, 7), (0, 5), (0, 2))):
+                k[CY + 5 + i, sx + l:sx + r] = DARK_
+        # the d-pad: each arm 16 square, the ones this event uses in gold
+        for arm, (dx, dy) in dict(U=(0, -1), D=(0, 1), L=(-1, 0), R=(1, 0), C=(0, 0)).items():
+            on = arm in lit or arm == 'C'
+            q = k[CY - 8 + 16 * dy:CY + 8 + 16 * dy, LX - 8 + 16 * dx:LX + 8 + 16 * dx]
             v, u = np.mgrid[0:16, 0:16]
-            out_ = dict(U=v == 0, D=v == 15, L=u == 0, R=u == 15, C=np.zeros((16, 16), bool))[k]
-            side = (u == 0) | (u == 15) if k in 'UD' else (v == 0) | (v == 15) if k in 'LR' else out_
-            q[out_ | side] = 2
-            for cy, cx in ((0, 0), (0, 15), (15, 0), (15, 15)):
-                if out_[cy, cx] and k != 'C':
-                    q[cy, cx] = 3 if on else 1
-            fg = 2 if on else 3
-            if k == 'C':
-                q[(np.hypot(u - 7.5, v - 7.5) < 4.2)] = 2 if on else 3
-                q[(np.hypot(u - 7.5, v - 7.5) < 3)] = 1 if on else 2
+            q[:] = GOLD_ if on else DARK_
+            if arm == 'C':
+                r = np.hypot(u - 7.5, v - 7.5)
+                q[r < 4.2] = DARK_
+                q[r < 3] = GOLD_
+                continue
+            end = dict(U=v == 0, D=v == 15, L=u == 0, R=u == 15)[arm]
+            side = (u == 0) | (u == 15) if dy else (v == 0) | (v == 15)
+            q[end | side] = DARK_
+            q[end & side] = PAD_
+            for i in range(4):
+                for e in range(-i, i + 2):
+                    yy, xx = dict(U=(4 + i, 7 + e), D=(11 - i, 7 + e), L=(7 + e, 4 + i), R=(7 + e, 11 - i))[arm]
+                    q[yy, xx] = DARK_ if on else SHADE_
+        # the lines, gold with a dark edge where they cross the pad: straight across from X, A and B; round a corner
+        # from the d-pad's left arm and from Y
+        at = dict(X=(RX, CY - 16), Y=(RX - 16, CY), A=(RX + 16, CY), B=(RX, CY + 16))
+        for ks, word in keys.items():
+            bx, by = at.get(ks, (LX - 16, CY))
+            if ks in ('X', 'A', 'B'):
+                parts, col, row = [(bx, by - 1, 172, by + 1)], 22, by // 8
             else:
-                for i in range(4):
-                    for d in range(-i, i + 2):
-                        yy, xx = dict(U=(4 + i, 7 + d), D=(11 - i, 7 + d), L=(7 + d, 4 + i), R=(7 + d, 11 - i))[k]
-                        q[yy, xx] = fg
-        # buttons
-        for k, (tx, ty) in dict(X=(17, 1), Y=(15, 3), A=(19, 3), B=(17, 5)).items():
-            on = k in lit
-            q = A[ty * 8:ty * 8 + 16, tx * 8:tx * 8 + 16]
-            self.p[row + ty:row + ty + 2, col + tx:col + tx + 2] = PURPLE if on else BODY
+                parts, col, row = [(bx - 1, by, bx + 1, 141), (bx - 1, 139, bx + 12, 141)], (bx + 16) // 8, 17
+            for e, c in ((1, DARK_), (0, GOLD_)):
+                for ax, ay, zx, zy in parts:
+                    if e:                             # (the edge only where it's on the pad)
+                        q = k[ay - 1:zy + 1, ax - 1:zx + 1]
+                        q[(q == PAD_) | (q == SHADE_)] = c
+                    else:
+                        k[ay:zy, ax:zx] = c
+            self.say(word, col, row, LAVENDER)
+        if 'L' in lit:                                # the arm sits on top of its line, and the buttons on theirs
+            q = k[CY - 8:CY + 8, LX - 24:LX - 8]
+            v, u = np.mgrid[0:16, 0:16]
+            q[(v > 0) & (v < 15) & (u > 0)] = GOLD_
+            q[(v == 15) & (u > 0)] = DARK_
+            for i in range(4):
+                for e in range(-i, i + 2):
+                    q[7 + e, 4 + i] = DARK_
+        for b, (bx, by) in at.items():
+            on = b in lit
+            q = k[by - 8:by + 8, bx - 8:bx + 8]
             v, u = np.mgrid[0:16, 0:16] + .5
-            d = np.hypot(u - 8, v - 8)
-            q[:] = 3 if on else 1
-            q[d <= 8.1] = 2
-            q[d <= 7] = 1 if on else 3
-            ink = 2
-            for gy, r in enumerate(G[k]):
-                for gx, c in enumerate(r):
+            r = np.hypot(u - 8, v - 8)
+            q[r <= 8.1] = DARK_
+            q[r <= 7] = GOLD_ if on else SHADE_
+            for gy, l in enumerate(G[b]):
+                for gx, c in enumerate(l):
                     if c == '#':
-                        q[4 + gy, 5 + gx + (1 if k in 'XY' else 0)] = ink
+                        q[4 + gy, 5 + gx + (1 if b in 'XY' else 0)] = DARK_
             if on:
                 for hx, hy in ((3, 5), (3, 4), (4, 3), (5, 2)):
-                    q[hy, hx] = 3
-
-    # ---- a gold key for the legend: the pad's own button, 13 pixels across, on 2 x 3 cells
-    def key(self, k, col, row):
-        x0, y0 = col * 8, row * 8 - 3
-        self.p[row - 1:row + 2, col:col + 2] = YELLOW
-        q = self.a[y0:y0 + 13, x0:x0 + 14]
-        v, u = np.mgrid[0:13, 0:14]
-        if k in 'ABXY':
-            d = np.hypot(u - 6, v - 6)
-            q[d < 6.9] = 2
-            q[d < 5.7] = 1
-            for gy, r in enumerate(G[k]):
-                for gx, c in enumerate(r):
-                    if c == '#':
-                        q[3 + gy, 4 + gx] = 2
-        else:
-            arm = lambda e: ((np.abs(u - 6) <= 2 + e) & (np.abs(v - 6) <= 5 + e)) | ((np.abs(v - 6) <= 2 + e) & (np.abs(u - 6) <= 5 + e))
-            q[arm(1)] = 2
-            q[arm(0)] = 1
-            q[np.hypot(u - 6, v - 6) < 1.3] = 2
-
-    # ---- whose go it is: a snapshot pinned to the board, 6 x 6 cells, with a hole in it (the face is a sprite, and
-    # behind it is the event itself: src/stands.s, face_open)
-    def photo(self, col, row):
-        for r in range(6):
-            for c in range(6):
-                fy, fx = r == 5, c == 5
-                y, x = r in (0, 5), c in (0, 5)
-                t = np.zeros((8, 8), np.uint8) if not (x or y) else np.array(PHOTO[0 if x and y else 1 if y else 2], np.uint8)
-                self.a[(row + r) * 8:(row + r) * 8 + 8, (col + c) * 8:(col + c) * 8 + 8] = t[::-1 if fy else 1, ::-1 if fx else 1]
-                self.p[row + r, col + c] = WHITE
+                    q[hy, hx] = PAD_
+        # into cells of three colours
+        for r in range(y0 // 8, y1 // 8):
+            for c in range(x0 // 8, x1 // 8):
+                q = k[r * 8:r * 8 + 8, c * 8:c * 8 + 8]
+                has = set(np.unique(q).tolist())
+                for pal, m in MIX:
+                    if has <= set(m):
+                        break
+                else:
+                    raise SystemExit('%s sign: cell %d,%d has %s' % (self.ev, c, r, has))
+                self.p[r, c] = pal
+                self.a[r * 8:r * 8 + 8, c * 8:c * 8 + 8] = np.vectorize(m.get)(q)
 
     def pack(self):
         tiles, seen = [], {}
@@ -330,18 +310,7 @@ def sign(ev):
     s.big(NAME[ev], 2)
     g = goal(ev)
     s.say(g, (32 - len(g)) // 2, 5)
-    s.pad(2, 7, ''.join(k for k, _ in KEYS[ev]))
-    s.photo(24, 7)
-    for i, (ks, word) in enumerate(KEYS[ev]):
-        col, row = (3, 17)[i & 1] - (1 if len(word) > 10 and i & 1 else 0), 16 + i // 2 * 2
-        if ks[0] in 'ABXY':
-            for k in ks:
-                s.key(k, col, row)
-                col += 2
-        else:
-            s.key('+', col, row)
-            col += 2
-        s.say(word, col, row)
+    s.controls(KEYS[ev])
     return s
 
 

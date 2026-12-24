@@ -330,7 +330,6 @@ event_card:
     jsr beat_line               ; or who leads tonight, and with what
 @nopar:
     stz txt_bg
-    jsl face_open               ; and whose go it is, in person
     jsl fade_in
     ; Practice, the first player's card: B goes back to the event list
     LDPTR0 str_ready
@@ -382,7 +381,6 @@ event_card:
     stz c_bok
     pha
     jsr sign_done
-    jsl face_close
     jsr card_restore
     pla
     cmp #$FF
@@ -3438,7 +3436,7 @@ event_standings:
 ; to four. Equal winners take turns. The poses are streamed: 2 KB when the pose
 ; changes, into the room of sprites these screens don't use.
 .import badges_bg1
-.global hero_body0, hero_body1, hero_head0, hero_head1, hero_palette, hero_at, stand_kind, head_palette, player_who, st_sent, st_frame, face_open, face_result, face_close, face_tick
+.global hero_body0, hero_body1, hero_head0, hero_head1, hero_palette, hero_at, stand_kind, head_palette, player_who, st_sent, st_frame, face_result, face_close, face_tick
 HERO_X = 44
 HERO_Y = 113                    ; top of the 48 x 80 picture: feet on the bench
 HERO_COL = 9                    ; the nameplate's left edge

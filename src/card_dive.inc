@@ -71,4 +71,4 @@ dive_TRICKROW = 5
 
 ; the controls again, on the pause menu (two lines, 23 max)
 dive_key1: .byte "A JUMP, TUCK   ", TXT_ARROW_L+32, " ", TXT_ARROW_R+32, " SPIN", 0
-dive_key2: .byte "B X Y TRICKS", 0
+dive_key2: .byte "B TWIST X STAR Y PIKE", 0

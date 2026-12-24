@@ -416,16 +416,11 @@ metals: .word (31 | (26 << 5) | (4 << 10)), (21 | (15 << 5) | (2 << 10))
         .word (28 | (17 << 5) | (10 << 10)), (19 | (9 << 5) | (5 << 10))
 
 ; ------------------------------------------------------------------
-; Whose go it is, on the cards: their face, in a photo pinned to the sign
-; before a turn and to the result after it (tools/stands.py), the event itself behind them. Cards hide the event's sprites, so
-; there's only this; what it borrows (16 tiles, a palette, the sprite list) is kept and put back.
+; Whose result it is: their face, in a photo pinned to the card (tools/stands.py), the event itself behind them. The turn is
+; over and the card hides its sprites, so there's only this.
 FACE_TILE = 0                   ; one face at a time: four tiles by four
 FACE_PAL  = 3
-.export face_open, face_result, face_close, face_tick
-.import n_buf, glow_pal
-face_vram = n_buf               ; 512   (the album's and the ceremony's: neither is ever on
-face_oam  = n_buf + 512         ; 544    at the same time as an event's card)
-face_cols = glow_pal            ; 32
+.export face_result, face_close, face_tick
 .segment "BSS"
 face_on:   .res 1               ; 1 = up
 face_t:    .res 1
@@ -434,81 +429,14 @@ face_kind: .res 1               ; 0 waiting, 1 a good one, 2 a bad one
 face_x:    .res 2
 face_y:    .res 2
 face_up_f: .res 1               ; which of their faces is up
-face_kept: .res 1               ; the event wants its things back
 
 .segment "HERO3"
 .a8
 .i16
-; with the screen dark, before a turn: keep what the event has there, then show them
-face_open:
-    jsl wait_frame              ; (anything queued for the card goes first)
-    lda inidisp_sh
-    pha
-    lda #$80
-    sta inidisp_sh
-    sta INIDISP
-    sta VMAIN
-    ldx #$0000
-    ldy #$0000
-@row:
-    A16
-    tya
-    clc
-    adc #(VRAM_OBJTILES + FACE_TILE*16)
-    sta VMADDL
-    lda $2139             ; (the first read is stale)
-    A8
-@w:
-    A16
-    lda $2139
-    sta f:face_vram,x
-    A8
-    inx
-    inx
-    txa
-    and #$7F
-    bne @w                      ; 128 bytes a row
-    A16
-    tya
-    clc
-    adc #256
-    tay
-    A8
-    cpx #512
-    bne @row
-    pla
-    sta inidisp_sh
-    ldx #542
-@o:
-    A16
-    lda oam_buf,x
-    sta f:face_oam,x
-    A8
-    dex
-    dex
-    bpl @o
-    ldx #30
-@p:
-    A16
-    lda pal_buf+256+FACE_PAL*32,x
-    sta f:face_cols,x
-    A8
-    dex
-    dex
-    bpl @p
-    lda #$01
-    sta face_kept
-    ldx #200                    ; in the photo on the sign (tools/art_cards.py)
-    ldy #64
-    lda #$00
-    bra face_up
-
 ; after a turn, once the card has landed: A = 0 so-so, 1 a good one, 2 a bad one
 face_result:
-    stz face_kept
     ldx #24                     ; in the one on the card (cards.s, photo_frame)
     ldy #8
-face_up:
     sta face_kind
     stx face_x
     sty face_y
@@ -706,7 +634,6 @@ quad_x: .byte 0, 16, 0, 16
 quad_y: .byte 0, 0, 16, 16
 quad_t: .byte 0, 2, 32, 34
 
-; the card's going: the event gets its sprites back (still hidden: card_restore shows them)
 face_close:
     lda face_on
     bne @on
@@ -716,52 +643,4 @@ face_close:
     lda tm_sh
     and #$EF
     sta tm_sh
-    lda face_kept
-    bne @kept
-    rtl
-@kept:
-    ldx #542
-@o:
-    A16
-    lda f:face_oam,x
-    sta oam_buf,x
-    A8
-    dex
-    dex
-    bpl @o
-    ldx #30
-@p:
-    A16
-    lda f:face_cols,x
-    sta pal_buf+256+FACE_PAL*32,x
-    A8
-    dex
-    dex
-    bpl @p
-    lda #$01
-    sta pal_dirty
-    ldx #.loword(face_vram)
-    stx ptr0
-    lda #^face_vram
-    sta ptr0+2
-    ldx #128
-    stx tmp0
-    ldx #(VRAM_OBJTILES + FACE_TILE*16)
-    ldy #$0004
-@r:
-    lda #$80
-    jsl dma_queue
-    A16
-    lda ptr0
-    clc
-    adc #128
-    sta ptr0
-    txa
-    clc
-    adc #256
-    tax
-    A8
-    dey
-    bne @r
-    jsl wait_frame
     rtl

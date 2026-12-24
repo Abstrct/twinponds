@@ -72,4 +72,4 @@ badm_TRICKROW = 4
 
 ; the controls again, on the pause menu (two lines, 23 max)
 badm_key1: .byte TXT_ARROW_L+32, " ", TXT_ARROW_R+32, " MOVE     A SWING", 0
-badm_key2: .byte "B JUMP    X SIP BEER", 0
+badm_key2: .byte "B JUMP    X DRINK", 0

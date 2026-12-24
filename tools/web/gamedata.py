@@ -39,7 +39,7 @@ ARMS = dict(U='up', D='down', L='left', R='right')
 events = []
 for e in order:
     lit, labels = [], {}
-    for parts, words in keys[e]:
+    for parts, words in keys[e].items():
         if set(parts) <= set(ARMS):
             lit += [ARMS[p] for p in parts]
             labels['dpad'] = words

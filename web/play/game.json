@@ -1,11 +1,11 @@
 {
- "rom": "c542b659e823",
+ "rom": "902896cbf904",
  "ram": {
-  "pause_ok": 7726,
-  "event_idx": 5047,
-  "demo_on": 7727,
+  "pause_ok": 7725,
+  "event_idx": 5046,
+  "demo_on": 7726,
   "mosaic_sh": 89,
-  "txt_map": 1896
+  "txt_map": 1895
  },
  "pause_mosaic": 51,
  "name_entry": {
@@ -29,15 +29,15 @@
    "lit": [
     "left",
     "right",
+    "X",
     "A",
-    "B",
-    "X"
+    "B"
    ],
    "labels": {
     "dpad": "MOVE",
+    "X": "DRINK",
     "A": "SWING",
-    "B": "JUMP",
-    "X": "SIP BEER"
+    "B": "JUMP"
    }
   },
   {
@@ -52,7 +52,7 @@
    ],
    "labels": {
     "dpad": "AIM",
-    "A": "HOLD+LET GO"
+    "A": "SHOOT"
    }
   },
   {
@@ -65,9 +65,9 @@
     "B"
    ],
    "labels": {
-    "dpad": "WALK ROUND",
-    "A": "HOLD: ROAST",
-    "B": "RABBITS!"
+    "dpad": "WALK",
+    "A": "ROAST",
+    "B": "RABBITS"
    }
   },
   {
@@ -81,7 +81,7 @@
    ],
    "labels": {
     "dpad": "STEER",
-    "A": "REEL",
+    "A": "REEL IN",
     "B": "LET OUT"
    }
   },
@@ -89,14 +89,13 @@
    "id": "penny",
    "name": "PENNY VS BLACK FLIES",
    "lit": [
-    "up",
     "left",
     "right",
     "A",
     "B"
    ],
    "labels": {
-    "dpad": "RUN, AIM UP",
+    "dpad": "RUN",
     "A": "CHOMP",
     "B": "JUMP"
    }
@@ -107,17 +106,17 @@
    "lit": [
     "left",
     "right",
+    "X",
     "A",
     "B",
-    "X",
     "Y"
    ],
    "labels": {
     "dpad": "SPIN",
-    "A": "JUMP+TUCK",
-    "B": "TRICKS",
-    "X": "TRICKS",
-    "Y": "TRICKS"
+    "X": "STAR",
+    "A": "JUMP",
+    "B": "TWIST",
+    "Y": "PIKE"
    }
   },
   {

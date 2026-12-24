@@ -81,12 +81,15 @@ The A-frame is the star: it fills the middle of the screen with its peak tucked 
 - What moves: the fire (8 drawings) and its light on the ground, the windows, smoke from the pipe, geese (behind the
   roof: `house()` says where), fireflies, and now and then somebody crosses the porch window and raises a can.
 
-## Whose turn it is
+## The sign before a turn, and the photo after it
 
-The sign before a turn and the result after it each have a photo pinned to them: the player's own face
-(`snapshots()` in `tools/stands.py`, `face_*` in `src/stands.s`). The photo is a hole in the card with a sprite behind it,
-so the event itself is the backdrop. Four faces: waiting, blinking, a good one, a bad one. A result's headline has
-20 letters, or it runs under the photo.
+The sign is there to be read in one glance: a pad, and a straight line from each button the event uses to one word (`KEYS`
+in `tools/art_cards.py`, seven letters at most). Anything longer than a word is coached during play. The website's key hints
+and touch pad read the same `KEYS`, so they always say what the sign says.
+
+The result after a turn has a photo pinned to it: the player's own face (`snapshots()` in `tools/stands.py`, `face_*` in
+`src/stands.s`). The photo is a hole in the card with a sprite behind it, so the event itself is the backdrop. Four faces:
+waiting, blinking, a good one, a bad one. A result's headline has 20 letters, or it runs under the photo.
 
 ## The bonfire and the print
 

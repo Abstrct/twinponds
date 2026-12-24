@@ -66,7 +66,7 @@ Rules every event keeps:
 - **Failure is funny.** Falling, coughing, belly-flopping get the best animations.
 - The friends are friends: funny, affectionate, never mean. No real person's likeness. No crude or sexual jokes,
   no swearing beyond "damn". Beer and smokes are props, never the point.
-- Pad: A is always the main verb. B/X/Y as on the card. Say it on the event's sign (`KEYS` in `tools/art_cards.py`).
+- Pad: A is always the main verb. B/X/Y as on the card. Say it on the event's sign in one word a button (`KEYS` in `tools/art_cards.py`); coach the rest during play.
 
 ## Reference code (read-only)
 
@@ -119,7 +119,7 @@ Already filled in with a first draft; tune it to what you build. Every string is
 `! ? . , ' - + : / % & $`. Limits are in the comments (goal ≤ 27 characters, notes ≤ 26 a line).
 
 - The sign before each turn is drawn whole by `tools/art_cards.py`: the event's name (`NAME`), its goal (read from
-  `X_goal` here) and its controls (`KEYS`: pad parts and what they do, two to a line). Change controls there.
+  `X_goal` here) and its controls (`KEYS`: a line from each button to its word). Change controls there.
 - Its title picture is `art/photos/plates.py` + `EVENTS` in `art/photos/album.py`, shown by `gallery.s event_plate`.
 - `X_base/bonus/pen`: the three sum rows; `X_rb/rn/rp` (finished) and `X_fb/fn/fp` (failed) = optional grey words after
   them (label of a string, or 0). `X_note1..4`: why a failed run scored what it did. `X_STILL`/`X_still`: the line when
