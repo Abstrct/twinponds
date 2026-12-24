@@ -96,7 +96,6 @@ if __name__ == '__main__':
     save(night, 'img/yard.png')
     save(Y.pond(), 'img/ponds.png')
     save(flames(), 'img/fire.png')
-    save(logo(), 'img/logo.png')
     save(crew(), 'img/crew.png')
     save(art_menu.pattern_layer().convert('RGB').crop((0, 0, 128, 128)), 'img/blanket.png')
     save(the_map(), 'img/map.png')

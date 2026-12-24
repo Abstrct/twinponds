@@ -26,17 +26,17 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:3px}
 
 /* ---- the yard */
-.yard{position:relative;height:calc(var(--u)*336);overflow:hidden;background:var(--sky) url(img/yard.png) 50% 0/calc(var(--u)*960) auto no-repeat;image-rendering:pixelated}
-.yard h1{position:absolute;left:50%;top:calc(var(--u)*3);transform:translateX(-50%)}
-.yard h1 img{width:calc(var(--u)*245);height:auto}
-.sheet{position:absolute;left:50%;top:calc(var(--u)*54);width:calc(var(--u)*264);height:calc(var(--u)*198);margin-left:calc(var(--u)*-132);background:#000}
+.yard{position:relative;height:calc(var(--u)*306);overflow:hidden;background:var(--sky) url(img/yard.png) 50% calc(var(--u)*-30)/calc(var(--u)*960) auto no-repeat;image-rendering:pixelated}
+/* the name is on the game's own title screen; this one is for screen readers */
+.yard h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sheet{position:absolute;left:50%;top:calc(var(--u)*24);width:calc(var(--u)*264);height:calc(var(--u)*198);margin-left:calc(var(--u)*-132);background:#000}
 .sheet iframe{display:block;width:100%;height:100%;border:0}
 .sheet a{display:block;height:100%;position:relative}
 .sheet a img{width:100%;height:100%}
-.sheet a span{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:10px 30px 11px;border-radius:4px;background:var(--lamp);color:var(--bark);font-weight:800;font-size:22px;line-height:1.2;box-shadow:0 3px 0 #a86820}
-.fire{position:absolute;left:50%;top:calc(var(--u)*256);width:calc(var(--u)*40);height:calc(var(--u)*40);margin-left:calc(var(--u)*194);background:url(img/fire.png) 0 0/calc(var(--u)*320) auto;animation:burn .8s steps(8) infinite}
+.sheet a span{position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);padding:10px 30px 11px;border-radius:4px;background:var(--lamp);color:var(--bark);font-weight:800;font-size:22px;line-height:1.2;box-shadow:0 3px 0 #a86820}
+.fire{position:absolute;left:50%;top:calc(var(--u)*226);width:calc(var(--u)*40);height:calc(var(--u)*40);margin-left:calc(var(--u)*194);background:url(img/fire.png) 0 0/calc(var(--u)*320) auto;animation:burn .8s steps(8) infinite}
 @keyframes burn{to{background-position-x:calc(var(--u)*-320)}}
-.ground{position:absolute;left:50%;top:calc(var(--u)*270);width:calc(var(--u)*270);transform:translateX(-50%);text-align:center;font-size:16px;line-height:1.35}
+.ground{position:absolute;left:50%;top:calc(var(--u)*240);width:calc(var(--u)*270);transform:translateX(-50%);text-align:center;font-size:16px;line-height:1.35}
 .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;min-height:28px}
 .keys span{display:inline-flex;align-items:center;gap:4px;font-weight:600}
 .keys b{margin-left:3px;font-weight:600}
@@ -95,7 +95,7 @@ main>.round{padding-top:0}
 }
 @media (max-width:760px){
   body{font-size:18px}
-  .yard{height:calc(var(--u)*318)}
+  .yard{height:calc(var(--u)*288)}
   .keys{display:none}
   .list{gap:0 8px}
   .list button{font-size:16px;min-height:44px;padding:8px;margin-left:-8px}

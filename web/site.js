@@ -26,7 +26,6 @@ if (!coarse) {
   save.addEventListener('click', () => { const T = frame.contentWindow.TP; if (T) T.sharePicture(); });
 } else {
   big.hidden = true;                                                      // the sheet is the button
-  if (!still.matches) $('#tap img').src = 'img/dive.webp';
 }
 
 const words = w => (w[0] + w.slice(1).toLowerCase()).replace('+', ' + ');

@@ -1,6 +1,7 @@
 """The seven clips on the website: a bot plays each event on the real ROM, and the page gets a few seconds of it.
 
     python3 tools/web/clips.py [EVENT ...]     -> web/img/EVENT.webp (moving), web/img/EVENT.png (still)
+                                          and web/img/title.png, what a phone sees on the sheet
 
 Every fourth frame, 256 x 224, lossless: the page draws them at 4:3, as a television would."""
 import os
@@ -46,7 +47,14 @@ def film(ev):
     return ev, len(pics), os.path.getsize(out + '.webp') // 1024
 
 
+def title():
+    g = Game()
+    g.step(570)                                  # PRESS START is blinked off: the page's Play button goes there
+    g.core.shot(os.path.join(ROOT, 'web', 'img', 'title.png'), 1)
+
+
 if __name__ == '__main__':
+    title()
     with Pool(7) as p:
         for r in p.imap_unordered(film, sys.argv[1:] or list(CLIP)):
             print('%-6s %3d pictures %4d KB' % r, flush=True)
