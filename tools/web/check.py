@@ -12,7 +12,7 @@ import re
 import sys
 
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'web')
-KINDS = {'.html', '.css', '.js', '.json', '.wasm', '.sfc', '.png', '.webp', '.txt', '.webmanifest'}
+KINDS = {'.html', '.css', '.js', '.json', '.wasm', '.sfc', '.png', '.webp', '.txt', '.webmanifest', '.m4a'}
 bad = []
 
 
@@ -51,6 +51,14 @@ for f in sorted(files):
 for e in game['events']:
     for kind in ('png', 'webp'):
         need('img/%s.%s' % (e['id'], kind) in files, 'no picture for ' + e['name'])
+
+# the mixtape: the page's titles, in order, are the recordings', and it plays those very files
+page = re.findall(r'href="music/(\d\d)\.m4a"><b>([^<]+)</b>', open(os.path.join(WEB, 'index.html'), encoding='utf-8').read())
+tapes = os.path.join(WEB, '..', 'soundtrack')
+need(['%s %s.m4a' % p for p in page] == sorted(f for f in os.listdir(tapes) if f.endswith('.m4a')), "the mixtape's titles aren't soundtrack/'s")
+for n, name in page:
+    a, b = os.path.join(WEB, 'music', n + '.m4a'), os.path.join(tapes, '%s %s.m4a' % (n, name))
+    need(os.path.exists(a) and os.path.exists(b) and open(a, 'rb').read() == open(b, 'rb').read(), 'music/%s.m4a is an old recording: run `make web`' % n)
 
 for b in bad:
     print('  ' + b)

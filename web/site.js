@@ -79,4 +79,43 @@ map.addEventListener('click', e => {                                    // the e
 pick(list[0]);
 new IntersectionObserver(([e], me) => { if (e.isIntersecting) { seen = true; roll(); me.disconnect(); } }, { rootMargin: '200px' }).observe(clip);
 still.addEventListener('change', roll);
+
+// ---------------------------------------------------------------- the mixtape
+const tunes = [...document.querySelectorAll('#tunes a')], tape = $('#cassette'), tplay = $('#tplay'), tnow = $('#tnow'), tseek = $('#tseek');
+const deck = new Audio();
+let tune = -1, held = false;
+const title = i => tunes[i].querySelector('b').textContent;
+function start(i) {
+  if (i !== tune) {
+    if (tune >= 0) tunes[tune].removeAttribute('aria-current');
+    tune = i;
+    tunes[i].setAttribute('aria-current', 'true');
+    tnow.textContent = title(i);
+    tseek.value = 0;
+    deck.src = tunes[i].href;
+    if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: title(i), artist: 'Twin Ponds', artwork: [{ src: 'icon.png', type: 'image/png' }] });
+  }
+  deck.play().catch(e => { if (e.name !== 'AbortError') { tnow.textContent = 'That one wouldn\u2019t play. Try again?'; show(); } });
+}
+const toggle = () => { if (tune < 0) start(0); else if (deck.paused) start(tune); else deck.pause(); };
+function show() {
+  tape.classList.toggle('on', !deck.paused);
+  tplay.textContent = !deck.paused ? 'Pause' : tune < 0 ? 'Play the tape' : 'Play';
+}
+tunes.forEach((a, i) => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;                      // (a new tab, if that's what they want)
+  e.preventDefault();
+  if (i === tune) toggle(); else start(i);
+}));
+tplay.addEventListener('click', toggle);
+tape.addEventListener('click', toggle);
+for (const n of ['play', 'pause']) deck.addEventListener(n, show);
+deck.addEventListener('loadedmetadata', () => { tseek.disabled = false; });
+deck.addEventListener('timeupdate', () => { if (!held && deck.duration) tseek.value = deck.currentTime / deck.duration * 1000; });
+deck.addEventListener('ended', () => start((tune + 1) % tunes.length));   // round and round, like the one in the truck
+tseek.addEventListener('input', () => { held = true; });
+tseek.addEventListener('change', () => { held = false; if (deck.duration) deck.currentTime = tseek.value / 1000 * deck.duration; });
+if (navigator.mediaSession) for (const [n, d] of [['previoustrack', -1], ['nexttrack', 1]]) navigator.mediaSession.setActionHandler(n, () => start((tune + d + tunes.length) % tunes.length));
+// the game has its own music: the tape stops when somebody goes back to play
+if (frame) addEventListener('blur', () => setTimeout(() => { if (document.activeElement === frame) deck.pause(); }));
 })();

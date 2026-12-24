@@ -66,11 +66,11 @@ Every event's card shows its buttons. Every event has a trick or three that the 
 ## The website
 
 `web/` is https://twinponds.love: the yard at night with the game playing on a bedsheet, a full-screen player for phones and
-gamepads (`web/play/`), and the ROM to download. Every push to `main` puts it online
+gamepads (`web/play/`), a mixtape of the twelve tunes, and the ROM to download. Every push to `main` puts it online
 (`.github/workflows/pages.yml`).
 
 ```
-make web        # after changing the game: copies the tested ROM into web/ and checks the site. Commit what it changes
+make web        # after changing the game: copies the tested ROM and soundtrack/ into web/ and checks the site. Commit what it changes
 make webart     # after changing the site's pictures (tools/web/yard.py, pictures.py)
 make webcore    # rebuilds the player's emulator (Snes9x, needs Emscripten)
 ```

@@ -60,6 +60,7 @@ app: $(ROM) build/player
 # the website (web/, twinponds.love): puts this build's game on it. GitHub Actions puts web/ online.
 web: $(ROM)
 	cp $(ROM) web/$(ROM)
+	mkdir -p web/music && for f in soundtrack/*.m4a; do b=$${f##*/}; cp "$$f" "web/music/$${b%% *}.m4a"; done
 	python3 tools/web/gamedata.py $(ROM) web/play/game.json
 	python3 tools/web/check.py
 
