@@ -656,11 +656,14 @@ INST = {
     'ring':    ('GUITAR', 64, 0xFF, 0xEB, 0x54, 0),   # an open string left alone
     'lead':    ('BRASS',  64, 0xFD, 0xE4, 0x3C, 3),   # an electric guitar, singing
 }
+# the same voices turned up, for a tune that stands in front of its band (songs.make front=True)
+FRONT = {'chip': 0x70, 'chip2': 0x64, 'fiddle': 0x54, 'loon': 0x3C, 'ring': 0x66, 'lead': 0x50, 'block': 0x48}
+INST.update({n + '+': INST[n][:4] + (v,) + INST[n][5:] for n, v in FRONT.items()})
 INST_ID = {n: i for i, n in enumerate(INST)}
 TUNE = {128: 0, 64: 1, 32: 2}
 CHORD_INST = {'strum': (0, 7, 12, 16, 19, 24), 'chick': (0, 7, 12, 16, 19, 24),
               'strumm': (0, 7, 12, 15, 19, 24), 'chickm': (0, 7, 12, 15, 19, 24),
-              'crunch': (0, 7, 12), 'mute': (0, 7, 12), 'radio': (0, 4, 7, 12), 'block': (0, 4, 7, 12)}
+              'crunch': (0, 7, 12), 'mute': (0, 7, 12), 'radio': (0, 4, 7, 12), 'block': (0, 4, 7, 12), 'block+': (0, 4, 7, 12)}
 
 
 BAND = 0.88         # the music against the effects: a chomp or a thwack has to cut through it
