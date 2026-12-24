@@ -56,6 +56,9 @@ for n in names:
     a, b = os.path.join(WEB, 'music', n[:2] + '.m4a'), os.path.join(tapes, n)
     need(os.path.exists(a) and open(a, 'rb').read() == open(b, 'rb').read(), 'music/%s.m4a is an old recording: run `make web`' % n[:2])
 
+need(re.findall(r"'([^']+)'", re.search(r'const TUNES = \[(.*?)\]', open(os.path.join(WEB, 'site.js')).read(), re.S).group(1)) == [n[3:-4] for n in names],
+     "the tape's titles in site.js aren't soundtrack/'s")
+
 # the game is a surprise: the pages don't name an event
 for f in ('index.html', 'site.js', 'play/index.html', 'play/tp.js', 'play/manifest.webmanifest'):
     text = open(os.path.join(WEB, f), encoding='utf-8').read().lower()

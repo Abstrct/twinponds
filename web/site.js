@@ -47,19 +47,22 @@ addEventListener('message', e => {
 });
 
 // ---------------------------------------------------------------- the mixtape
-const TUNES = 12;                                                        // music/01.m4a to 12.m4a, in the game's order
+// music/01.m4a to 12.m4a, in the game's order
+const TUNES = ['Wheat Kin', 'Wagon Heel', 'El Birdio', 'The Arrows Are Dead', 'Wish You Were Smoke-Free', 'High and Not Dry',
+  'Hide Yo Flies', 'O-Freeze-Lia', 'Too Pale for Everyone', 'Decent Times', 'The Old A-Frame', 'Brief Chapter'];
 const deck = new Audio(), tape = $('.tape'), tplay = $('#tplay');
 let tune = -1;
 function start(i) {
   if (i !== tune) {
     tune = i;
     deck.src = `music/${String(i + 1).padStart(2, '0')}.m4a`;
-    if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Twin Ponds', artist: `Side ${i < 6 ? 'A' : 'B'}, ${i % 6 + 1}`, artwork: [{ src: 'icon.png', type: 'image/png' }] });
+    $('#tune').textContent = TUNES[i];
+    if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: TUNES[i], artist: 'Twin Ponds', artwork: [{ src: 'icon.png', type: 'image/png' }] });
   }
   deck.play().catch(show);
 }
 const toggle = () => { if (deck.paused) start(Math.max(tune, 0)); else deck.pause(); };
-const skip = d => start(((tune < 0 && d > 0 ? 0 : Math.max(tune, 0) + d) + TUNES) % TUNES);
+const skip = d => start((Math.max(tune, 0) + d + TUNES.length) % TUNES.length);
 function show() {
   tape.classList.toggle('on', !deck.paused);
   tplay.setAttribute('aria-label', deck.paused ? 'Play' : 'Pause');
