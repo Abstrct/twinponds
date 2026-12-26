@@ -1,9 +1,9 @@
 """The Twin Ponds soundtrack: twelve loops and three jingles. The key, the
 speed, the chords, the groove and the way the backing is played follow the
-song each one nods to, from the first bar. Four of them (Wheat Kin, Wagon
-Heel, Wish You Were Smoke-Free, O-Freeze-Lia) also open on the part everybody
-sings, on a tune that starts out like the real one and then takes a wrong turn;
-the other eight still sing notes of our own. You should almost recognise them.
+song each one nods to, from the first bar, and within a few seconds each one
+gets to the part everybody sings: when the notes come, how long they hang and
+where the gaps are follow the singer, and then the tune takes a wrong turn.
+You should almost recognise them. Every tune stands well ahead of its band.
 (docs/MUSIC.md has the table.)
 
 Four channels: lead (leans left), harmony (right), bass, drums; 16 steps to
@@ -234,8 +234,8 @@ def wheat_kin():
     lake = Sec('loon', 'G+C', '@loon %14 D5:3 ~G5:7 ~E5:6', g('G+C'), '.:16', '.:16')
     cc = 'D G C G D G C G'
     # WHEAT KIN ... and pret-ty things / let's just see what the morn-ing brings
-    ch = ('D5:8 B4:4 A4:2 G4:2 | A4:4 G4:4 B4:6 G4:2 | C5:6 A4:2 C5:2 B4:2 A4:2 B4:2 | A4:4 G4:8 -:4 |'
-          ' D5:8 ~E5:4 D5:2 B4:2 | A4:4 G4:4 D5:6 B4:2 | C5:6 A4:2 C5:2 B4:2 A4:2 G4:2 | ~G4:12 -:4')
+    ch = ('D5:10 B4:4 A4:2 | A4:3 G4:7 -:6 | -:4 B4:3 B4:3 A4:2 B4:2 C5:2 | A4:4 A4:4 ~G4:6 -:2 |'
+          ' D5:10 B4:4 A4:2 | A4:3 ~B4:2 ~D5:7 -:4 | -:4 C5:3 B4:3 A4:2 B4:2 A4:2 | ~G4:12 -:4')
     amb = '%11 k . h . r . h k k . k . r . h .'
     fill_ = '%11 k . h . r . . . r . . . r . . .'
     walk = ['R:6 R:2 5_:4 R:4']
@@ -243,8 +243,8 @@ def wheat_kin():
     va = ' '.join(['G+C'] * 8)
     vv = ['R:6 R:2 R:6 <:2', 'R:6 R:2 R:4 R:2 <:2']
     # SUN-down in the par-is of the prair-ies / all their trea-sures bur-ied
-    ve = ('B4:3 ~A4:11 B4:2 | A4:2 A4:2 G4:2 A4:2 C5:4 G4:4 | B4:2 B4:2 A4:4 G4:2 B4:2 A4:4 | -:2 C5:2 B4:2 G4:2 A4:2 G4:6 |'
-          ' -:2 D5:4 B4:2 C5:2 A4:2 G4:2 B4:2 | A4:2 B4:2 G4:8 -:4 | @loon %13 D5:3 ~G5:7 ~E5:6 | -:10 @chip %15 B4:2 C5:2 D5:2')
+    ve = ('-:1 A4:3 A4:3 - A4 ~G4:4 -:3 | -:4 B4:2 A4:2 A4 G4 A4:3 ~G4:3 | B4:4 ~A4:4 A4:3 G4:3 -:2 | -:4 B4:2 D5:3 D5 ~B4:5 A4 |'
+          ' A4:3 -:2 A4:3 G4:4 -:4 | -:2 D5:4 B4:2 C5:2 A4:2 G4:4 | @loon %13 D5:3 ~G5:7 ~E5:6 | -:10 @chip %15 B4:2 C5:2 D5:2')
     verse = Sec('verse', va, '@chip %15 ' + ve, g(va), '%12 ' + bass(va, vv, 'E2'), rep('%10 k . . . r . . h k . k . r . h .', 8))
     return make('Wheat Kin', [(11, 12)], ['loon', 'ring', 'bass', 'drums'], [lake, chorus, verse], loop=1, front=True, mvol=0x7F, echo=(0x24, 0x40, 3))
 
@@ -252,7 +252,8 @@ def wheat_kin():
 # ---------------------------------------------------------------------------
 # 1 menu - "Wagon Heel" (after "Wagon Wheel"). A major at 150, a bar each of
 # A E F#m D, A E D D. A bar to breathe in, then the chorus twice: two lines
-# that trot, then one long HEY. Then the fiddle.
+# that trot, always a little early, then one long HEY sitting down low. The
+# second time it starts underneath. Then the fiddle.
 
 def wagon_heel():
     loop = 'A E F#m D A E D D'
@@ -261,68 +262,66 @@ def wagon_heel():
     train = '%12 z . g . %9 S . g . %12 z . g g %9 S . g .'
     fill_ = '%12 z . g . %9 S . g . %13 S . S S T T t t'
     pick_ = Sec('so', 'A', '-:12 @chip %15 A4:2 B4:2', strum('A', trot, 'E2'), bass('A', boom[:1], 'E2'), '%13 x . g . %9 S . g . %13 S . S S T T t t')
-    # ROCK me ma-ma like a wa-gon heel / rock me ma-ma an-y way you feel / HEEEY / ma-ma rock me
-    a = 'C#5:4 B4:2 C#5:4 C#5:2 B4:2 C#5:2 | C#5:4 B4:4 G#4:6 -:2 | A4:4 B4:2 C#5:4 C#5:2 C#5:2 C#5:2 | D5:4 B4:4 A4:6 -:2 | '
-    b = 'C#5:4 B4:2 C#5:4 C#5:2 B4:2 C#5:2 | C#5:4 B4:4 G#4:6 -:2 | C#5:4 B4:2 C#5:4 C#5:2 B4:2 C#5:2 | D5:2 C#5:2 B4:2 C#5:2 A4:6 -:2 | '
-    h1 = 'A5:16 | ~B5:4 ~A5:4 ~G#5:8 | A5:2 A5:2 G#5:4 F#5:8 | '
+    l1 = 'C#5:4 B4:2 C#5:6 C#5:2 C#5:2 | C#5:3 B4:4 B4:3 -:2 ~B4:4 | '
+    l2 = '~B4:2 -:2 A4:2 A4:2 C#5:4 C#5:4 | D5:3 B4:3 C#5:2 B4:2 A4:4 -:2 | '
+    l3 = '-:2 A4:2 A4:4 A4:4 A4:2 A4:2 | A4:3 -:3 B4:4 B4:4 B4:2 | '
+    l4 = '~B4:3 C#5:3 C#5:4 E5:4 C#5:2 | C#5:3 B4:3 C#5:2 B4:2 A4:4 -:2 | '
+    hey = '-:4 ^3 F#4 ~G#4:3 ~A4:8 | .:16 | A4:4 G#4:2 G#4:4 ~F#4:6 | '
     beat = '%13 x . g . %9 S . g . %12 z . g g %9 S . g . ' + rep(train, 3) + ' %13 H . g . %9 S . g . %12 z . g g %9 S . g . ' + rep(train, 2) + ' ' + fill_
     ch = strum(loop, trot, 'E2')
-    c1 = Sec('chorus', loop, '@chip %15 ' + a + h1 + '-:12 C#5:2 B4:2', ch, bass(loop, boom, 'E2'), beat)
-    c2 = Sec('chorus2', loop, '@chip %15 ' + b + h1 + '-:16', ch, bass(loop, boom, 'E2'), beat)
+    c1 = Sec('chorus', loop, '@chip %15 ' + l1 + l2 + hey + '-:12 A4:2 A4:2', ch, bass(loop, boom, 'E2'), beat)
+    c2 = Sec('chorus2', loop, '@chip %15 ' + l3 + l4 + hey.replace('~F#4:6', '~B4:6') + '~A4:4 -:12', ch, bass(loop, boom, 'E2'), beat)
     brk = Sec('fiddle', loop,
               '@fiddle %15 E5:2 F#5:2 A5:4 E5:2 C#5:2 E5:4 | B4:2 C#5:2 E5:4 G#5:2 E5:2 B4:4 | C#5:2 E5:2 F#5:4 A5:2 F#5:2 E5:4 | D5:2 E5:2 F#5:2 A5:2 F#5:4 D5:4 |'
-              ' C#6:4 A5:2 B5:2 C#6:2 B5:2 A5:4 | B5:4 G#5:2 E5:2 B5:4 A5:2 G#5:2 | F#5:2 A5:2 F#5:2 E5:2 D5:4 F#5:4 | A5:8 -:4 @chip C#5:2 B4:2',
+              ' C#6:4 A5:2 B5:2 C#6:2 B5:2 A5:4 | B5:4 G#5:2 E5:2 B5:4 A5:2 G#5:2 | F#5:2 A5:2 F#5:2 E5:2 D5:4 F#5:4 | A5:8 -:4 @chip A4:2 B4:2',
               ch, bass(loop, boom, 'E2'), rep('%12 z . g . %9 c . g . %12 z . g g %9 c . g .', 7) + ' ' + fill_)
     return make('Wagon Heel', [(6, 6)], ['chip', 'strum', 'bass', 'drums'], [pick_, c1, c2, brk], loop=1, front=True, mvol=0x7F, echo=(0x14, 0x20, 3))
 
 
 # ---------------------------------------------------------------------------
 # 2 badminton - "El Birdio" (after Weezer, "El Scorcho"). A flat at 75, half
-# a bar of A flat and half of D flat, slouching. A verse that mutters and a
-# room that yells back, a chorus that climbs with both hands up, and then it
-# all goes double time.
+# a bar of A flat and half of D flat, slouching. One bar of that and then the
+# chorus: up, hang, and down to a long one; a mumble; the same again from below.
+# A verse that talks and a room that yells back, and then it all goes double time.
 
 def el_birdio():
-    def slouch(bars):                               # hit it, forget, remember late and bend into it; the second time it sags
+    def slouch(bars):
         a = '%15 Ab3:3 -:2 %13 Eb4 ~F4:2 %15 Db4:3 - %13 Ab4:2 ~F4:2'
         b = '%15 Ab3:3 -:2 %13 Eb4 ~F4:2 %15 F4:2 ~Db4:2 ~Ab3:3 -'
         return '@ring ^3 ' + ' '.join((a, b)[i % 2] for i in range(bars))
-    lurch = '%14 k . . h S . . k . k . h S . h .'
     lurch2 = '%14 k . . h S . . k . k . h S . S S'
     yell = '%14 k . . h S . . k %15 H . . . S . s s'
-    v = 'Ab+Db Ab+Db Ab+Db Ab+Db'
     bv = ['R:3 R:1 R:2 5_:2 R:3 R:1 R:2 <:2']
-    intro = Sec('intro', 'Ab+Db Ab+Db', '-:16 | -:16', slouch(2), '.:16 ' + bass('Ab+Db', bv, 'Eb2'), '*0 %14 k . . h S . . k %11 H . . . S . . k ' + yell)
-    # YOU late, line-calling SQUIRRELS / ... do it to me ev-ry game
-    mutter = ('-:1 Eb5:2 Eb5 Db5 Db5 C5 Db5 F5:4 -:4 | -:2 C5 C5 C5 Db5 C5 Ab4 C5:4 -:4 |'
-              ' -:1 Eb5:2 Eb5 Db5 Db5 C5 Db5 Ab5:4 -:4 | -:2 C5 C5 C5 Eb5 Db5 C5 Ab4:4 -:4')
-    mutter2 = ('-:1 Eb5:2 Eb5 Db5 Db5 Eb5 F5 Ab5:4 -:4 | -:2 C5 C5 C5 Db5 Eb5 C5 F5:4 -:4 |'
-               ' -:1 Ab5:2 Ab5 F5 F5 Eb5 F5 Ab5:4 -:4 | -:2 Eb5 Eb5 Eb5 F5 Eb5 C5 Eb5:4 -:2 C5 C5')
-    v1 = Sec('verse', v, '@chip2 %15 ' + mutter, slouch(4), bass(v, bv, 'Eb2'), ' '.join((yell, yell, yell, lurch2)))
-    v2 = Sec('verse2', v, '@chip %15 ' + mutter2, slouch(4), bass(v, bv, 'Eb2'), ' '.join((yell, yell, yell, lurch2)))
-    cc = 'Ab+Db Ab+Db Ab+Db Ab+Eb Ab+Db Ab+Db Ab+Eb Db+B'
-    # my racket's like YOURS, so THERE ... so GO on ... it's OUT ... it LAND-ed (I saw it land in, and you saw it too)
-    a = 'C5 C5 C5:2 Eb5:2 Ab5:4 -:2 Eb5:2 F5:2 | '
-    b = '~F5:4 -:2 Eb5:2 Bb5:4 -:2 Ab5:2 | '
-    ch = (a + b + '~Ab5:4 -:2 C5:2 C6:4 ~Bb5:2 F5:2 | Eb5 Eb5 Eb5:2 F5:2 Ab5:2 G5:2 Bb5:4 -:2 | ' + a + b +
-          '~Ab5:4 -:2 C5:2 Bb5:4 ~G5:4 | Ab5:4 F5:4 ~Eb5:8')
+    intro = Sec('intro', 'Ab+Db', '-:16', slouch(1), bass('Ab+Db', bv, 'Eb2'), '%14 x . . h S . . k k . . . S S T t')
+    cc = 'Ab+Db Ab+Db Ab+Db Ab+Eb Ab+Db Ab+Db Ab+Eb Db+Ab'
+    # five words: up, hang, and down to the long one; a mumble; then the same idea from underneath, and an answer
+    ch = ('- C5 Db5 F5:4 Eb5 ~Db5 C5:6 - | Bb4:2 Ab4:3 - Ab4:2 Ab4 Bb4:2 Ab4:2 F4 Eb4:2 | -:3 Ab4:2 Ab4 Ab4:2 Bb4:3 C5:5 | ~C5:2 - Bb4:2 Bb4:2 Bb4 C5:2 Ab4:2 C5:3 - |'
+          ' - C5 Db5 F5:4 ~Ab5:2 ~F5 C5:5 - | Bb4:2 Ab4:3 - Ab4:2 Ab4 Bb4:2 Ab4:2 Bb4 C5:2 | -:2 C5:2 Db5:2 Eb5:2 ~F5:4 ~G5:4 | ~Ab5:6 ~F5:4 ')
     roar = '%15 k . h . S . h k k . h . S . h .'
-    chorus = Sec('chorus', cc, '@chip %15 ' + ch, strum(cc, 'D:3 D D:2 D:2 D:3 D D:2 D:2', 'Eb2', 'crunch'), bass(cc, ['R . R . R . R . R . R . R . < .'], 'Eb2'),
-                 '%15 x . h . S . h k k . h . S . h . ' + rep(roar, 2) + ' k . h . S . h . H . . . S S T t ' + rep(roar, 2) + ' k . h . S . h . S . S . T T t t x . . . S . . . S S S S S S S S')
+    drm = '%15 x . h . S . h k k . h . S . h . ' + rep(roar, 2) + ' k . h . S . h . H . . . S S T t ' + rep(roar, 2) + ' k . h . S . h . S . S . T T t t '
+    st = lambda: strum(cc, 'D:3 D D:2 D:2 D:3 D D:2 D:2', 'Eb2', 'crunch')
+    bb = lambda: bass(cc, ['R . R . R . R . R . R . R . < .'], 'Eb2')
+    chorus = Sec('chorus', cc, '@chip %15 ' + ch + '-:6', st(), bb(), drm + 'x . . . S . . . k . . h S S t t')
+    v = 'Ab+Db Ab+Db Ab+Db Ab+Db'
+    # half talking, in bursts, and the room yells back
+    mut = ('-:1 Eb5 Eb5 Eb5 Db5:2 C5 Db5 ~C5:2 -:6 | -:2 C5 C5 Db5:2 Eb5 F5 ~Eb5:2 -:6 | -:1 Eb5 Eb5 Eb5 Db5:2 C5 Db5 Eb5:2 C5:2 -:4 | -:2 C5 C5 Db5:2 C5 Ab4 Bb4:2 -:2 %15 ')
+    v1 = Sec('verse', v, '@chip2 %15 ' + mut + '-:4', slouch(4), bass(v, bv, 'Eb2'), ' '.join((yell, yell, yell, lurch2)))
     cd = 'Ab Db Bbm Eb Ab Db Bbm Eb'
     fast = ('Eb5:4 Eb5:2 Ab5:4 Eb5:2 Ab5:4 | F5:4 F5:2 Ab5:4 F5:2 Db5:4 | Db5:4 Db5:2 F5:4 Db5:2 F5:4 | Eb5:4 G5:4 Bb5:4 G5:4 |'
             ' Ab5:4 Ab5:2 C6:4 Ab5:2 C6:4 | Bb5:4 Ab5:2 F5:4 Ab5:2 F5:4 | Db5:2 Db5:2 F5:2 Db5:2 Bb5:4 F5:4 | G5:4 Bb5:4 Eb5:8')
     punk = '%15 k . S . k k S . k . S . k k S .'
     gas = Sec('gas', cd, '@chip ' + fast, strum(cd, 'D . D . D . D . D . D . D . D .', 'Eb2', 'crunch'), bass(cd, 'R . R . R . R . R . R . R . R .', 'Eb2'),
               '*1 %15 x . S . k k S . k . S . k k S . ' + rep(punk, 6) + ' S . S S S . S S S S T T T t t t')
-    return make('El Birdio', [(13, 11), (6, 6)], ['ring', 'ring', 'bassp', 'drums'], [intro, v1, chorus, v2, chorus, gas], loop=1, mvol=0x74, echo=(0x10, 0x18, 1))
+    chorus0 = Sec('chorus', cc, '@chip %15 ' + ch + '-:6', st(), bb(), '*0 ' + drm + 'x . . . S . . . k . . h S S t t')
+    chorus2 = Sec('chorus again', cc, '@chip %15 ' + ch + '-:6', st(), bb(), drm + 'x . . . S . . . S S S S S S S S')
+    return make('El Birdio', [(13, 11), (6, 6)], ['ring', 'ring', 'bassp', 'drums'], [intro, chorus0, v1, chorus2, gas], loop=1, front=True, mvol=0x7F, echo=(0x10, 0x18, 1))
 
 
 # ---------------------------------------------------------------------------
 # 3 archery - "The Arrows Are Dead" (after Flight of the Conchords,
 # "Robots"). A minor at 139: one muted acoustic guitar and a robot reading
-# out the news. Five syllables, said twice, then the explanation. The solo is
-# in binary: arrows in the target, 1, 3, 7, 15.
+# out the news. The date, twice; then five syllables, said twice, then the
+# explanation. The solo is in binary: arrows in the target, 1, 3, 7, 15.
 
 def binary(rows, one, zero):
     return ' '.join((one if c == '1' else zero) + ':2' for r in rows for c in r)
@@ -332,19 +331,15 @@ def the_arrows_are_dead():
     hard = {'Am': '@strumm %15 A2:2', 'Dm': '@strumm %15 D3:2', 'C': '@strum %15 C3:2', 'E7': '@strum %15 E3:2'}
     low = {'Am': 'A3', 'Dm': 'D3', 'C': 'C3', 'E7': 'E3'}
 
-    def muted(chords):                              # hit it, then the heel of the hand
+    def muted(chords):
         return ' '.join('%s @pluck %%11 %s %s %%14 %s:2 %%11 %s %s %s @pluck %%11 %s %s %%14 %s:2 %%11 %s %%14 %s' % (
             hard[c], n, n, n, n, n, hard[c], n, n, n, n, n) for c in chords.split() for n in [low[c]])
     bot = '%15 k . h . c . h h k . k h c . h .'
     bot2 = '%15 k . h . c . h h k . k h c . r r'
     lb = lambda c: bass(c, ['R . 8 . . R 7 . R . . R 5 . 7 .'], 'C2')
-    ci = 'Am C Am Am'
-    # the dis-tant fu-ture. it is the year of the tall-boy.
-    intro = Sec('intro', ci,
-                '-:2 A4 A4:2 A4 A4 A4:3 -:6 | -:2 E5 E5:2 E5 E5 E5:3 -:6 | -:2 A4 A4 A4 A4 C5:2 C5 A4 A4:2 -:4 | @blip %15 A4 - A4 - A4 - A5 - A4 - A5 - @robo A4:2 A4:2',
-                muted(ci), '.:32 ' + lb('Am Am'), '%15 r . . . r . . . r . . . r . . . r . . . r . . . r . r . r . r . ' + bot + ' ' + bot2)
+    # the dis-tant fu-ture. the year two THOU-sand.
+    intro = Sec('intro', 'Am C', '@robo %15 -:2 A4 A4:2 A4 A4 A4:3 -:6 | -:1 C5 C5:2 C5 C5:2 C5:2 C5:3 A4:2 A4:2', muted('Am C'), '.:16 ' + lb('C'), bot + ' ' + bot2)
     cc = 'Am Dm C Dm Am Dm C Am'
-    # THE AR-rows are DEAD.  the ar-rows are dead.  we shot at the hay bale, and we missed, but it's okay
     say = ('C5:4 A4:2 C5:2 E5:6 A4:2 | D5:4 A4:2 D5:2 F5:6 -:2 | C5:2 C5 C5 A4:2 C5 C5 C5:2 A4 A4 C5:2 E5:2 | D5:2 D5 D5 A4:2 D5 D5 D5:2 A4:2 F5:2 A4:2 |'
            ' C5:4 A4:2 C5:2 E5:6 A4:2 | D5:4 A4:2 D5:2 F5:6 -:2 | C5:2 C5 C5 A4:2 C5 C5 C5:2 A4 A4 C5:2 E5:2 | C5:4 ~A4:8 -:4')
     chorus = Sec('chorus', cc, '@robo %15 ' + say, muted(cc), lb(cc), '%15 x . h . c . h h k . k h c . h . ' + rep(bot, 2) + ' ' + bot2 + ' ' + rep(bot, 3) + ' k . h . c . h . c . c . c c c c')
@@ -359,80 +354,76 @@ def the_arrows_are_dead():
     rows = ('00000001', '00000011', '00000111', '00001111')
     solo = Sec('binary', cs, '@blip %15 ' + binary(rows, 'A5', 'A4') + ' ' + binary(rows, 'A5', 'A4'),
                muted(cs), '%13 ' + lb(cs), rep('%14 k . . . r . . . k . . . r . . .', 4) + ' ' + rep(bot, 3) + ' k . h . c . c . c . c . c c c c')
-    return make('The Arrows Are Dead', [(7, 6)], ['robo', 'pluck', 'wow', 'drums'], [intro, chorus, verse, solo, twice], loop=1, mvol=0x7F,
-                echo=(0x14, 0x24, 3))
+    return make('The Arrows Are Dead', [(7, 6)], ['robo', 'pluck', 'wow', 'drums'], [intro, chorus, verse, solo, twice], loop=1, front=True, mvol=0x7F, echo=(0x14, 0x24, 3))
 
 
 # ---------------------------------------------------------------------------
 # 4 fire - "Wish You Were Smoke-Free" (after Pink Floyd, "Wish You Were
 # Here"). G major at 62. A guitar on a car radio: four notes up, then the
 # chord, over and over. Then somebody in the room picks up a real one and
-# answers it.
+# bends a slow answer over it. Then the chorus: one long word, a gap, a lot of
+# quick ones on two notes, and a sigh.
 
 def smoke_free():
-    # the walk up the low strings, out loud this time, and the room answers with three strums
     up = 'D4 E4 G4:2 A4:2 B4:2 -:8'
     down = 'B4:2 A4:2 G4:2 E4:2 -:8'
-    hang = 'D4 E4 G4:2 B4:2 A4:2 -:8'
     ans = '-:8 %15 G3:3 %11 G3:1 %15 G3:2 %12 G3:2'
     r4 = 'Em7 G Em7 G'
     hush = '.:16'
     walk = '@ring %15 ' + ' | '.join((up, down, up, down))
     intro = Sec('walk', r4, walk, '@radio ' + ' '.join([ans] * 4), '.:32 %10 E2:16 G2:16', ' '.join([hush] * 3) + ' .:8 %11 k . t . t . s .')
+    # the second guitar over the walk: bend up to it, hang there, and come down in no hurry
+    solo = ('@lead %15 -:6 ^2 A4:2 ~B4:2 ~D5:4 E5:2 | D5:4 -:2 B4:2 ~A4 ~G4:3 D5:4 | -:3 A4 ~B4:3 ~A4:2 -:2 B4 ~A4 ~G4:3 | .:5 -:3 E4:2 G4:2 ~A4:4')
+    duo = ' '.join(x.replace('-:8', '@radio ' + ans[4:] + ' @ring %12') for x in (up, down, up, down))
+    b_ = ['R:6 R:2 5:4 R:4']
+    one = Sec('two guitars', r4, solo, '@ring %15 ' + duo, bass(r4, b_, 'E2'), '%11 k . t . s . t t k . k . s . t . ' + rep('%12 k . h . s . h h k . k . s . h .', 2) + ' k . h . s . h h k . k . s s t t')
     cv = 'C D/F# Am G D/F# C Am G'
-    # how I WISH / how I wish you were HERE / we're just ... and the last line goes up when it should sit down
-    ch = ('-:2 C5:2 D5:2 E5:6 C5:2 E5:2 | F#5:4 ~D5:8 -:2 D5:2 | E5:2 D5:2 E5:2 C5:6 D5:2 C5:2 | E5:4 ~D5:8 -:4 |'
-          ' -:2 D5:2 G5:2 D5:2 F#5:4 D5:4 | E5:2 D5:2 C5:8 D5:2 E5:2 | C5:4 E5:4 G5:4 E5:4 | D5:4 ~B4:8 -:4')
+    #  ... how I / WISH ... then the quick ones, all on two notes, and a sigh at the end of each
+    ch = ('C5:3 B4 C5 ~B4:2 C5:2 B4:2 C5:2 B4:2 ~A4 | .:8 -:6 B4 D5 | E5:2 D5:2 E5 D5 E5:2 E5:2 G5:2 E5:2 D5 C5 | -:2 D5:2 D5:2 C5 D5:3 ~B4:4 -:2 |'
+          ' -:2 D5:2 C5 D5:3 D5:2 F#5:2 D5 C5 -:2 | -:2 C5 D5 E5:3 D5 C5:4 D5:2 C5:2 | ~C5:5 -:3 B4:2 C5:4 B4:2 | D5:4 ~B4:8 -:4')
     st = ['%13 D . . u D . u u D . . u D . u .']
     slow = '%13 k . h . s . h h k . k . s . h .'
-    b_ = ['R:6 R:2 5:4 R:4']
-    chorus = Sec('chorus', cv, '@chip %15 ' + ch, strum(cv, st, 'E2'), '%15 ' + bass(cv, b_, 'E2'), '%12 x . . . s . . h k . k . s . h . ' + rep(slow, 7))
-    # the second guitar, over the walk
-    solo = ('@lead %15 -:8 B4:2 D5:2 ^2 ~E5:4 | D5:4 B4:2 ~A4:2 G4:4 -:4 | -:8 E5:2 G5:2 ~A5:4 | G5:4 ~E5:2 D5:2 B4:4 -:4')
-    duo = ' '.join(x.replace('-:8', '@radio ' + ans[4:] + ' @ring %12') for x in (up, down, up, down))
-    band = Sec('two guitars', r4, solo, '@ring %15 ' + duo, bass(r4, b_, 'E2'), '%13 x . h . s . h h k . k . s . h . ' + rep('%13 k . h . s . h h k . k . s . h .', 2) + ' k . . . . . . . . . . . . . . .')
-    return make('Wish You Were Smoke-Free', [(15, 14)], ['ring', 'radio', 'bass', 'drums'], [intro, chorus, band, chorus], loop=0, front=True, mvol=0x7F, echo=(0x20, 0x38, 3))
+    chorus = Sec('chorus', cv, '@chip %15 ' + ch, strum(cv, st, 'E2'), '%15 ' + bass(cv, b_, 'E2'), '%12 x . . . s . . h k . k . s . h . ' + rep(slow, 6) + ' k . . . . . . . . . . . . . . .')
+    return make('Wish You Were Smoke-Free', [(15, 14)], ['ring', 'radio', 'bass', 'drums'], [intro, one, chorus], loop=0, front=True, mvol=0x7F, echo=(0x20, 0x38, 3))
 
 
 # ---------------------------------------------------------------------------
 # 5 kite - "High and Not Dry" (after Radiohead, "High and Dry"). E major at
 # 87, F#m11 A E E all the way through with the same two strings ringing on
-# top. The drummer starts alone; three words down low, a leap to the falsetto,
-# and hold on: twice in every four bars.
+# top. A bar of drums; two small steps up, a leap to the falsetto, and hold on,
+# and again two bars later, and again.
 
 def high_and_not_dry():
     loop = 'F#m7 A E E'
     low = ('F#2', 'A2', 'E2', 'E2')
-    # down on the chord, the top two strings (B and E) left to ring, and the push into three
-    st = '@%s %%15 %s:2 @ring %%12 B4 E5 @%s %%13 %s @ring %%12 E5 @%s %%15 %s:2 @ring %%12 B4 E5 @%s %%15 %s @ring %%12 E5 @%s %%14 %s:2 @ring %%12 B4 E5'
+    st = '@%s %%15 %s:2 @ring %%8 B4 E5 @%s %%13 %s @ring %%8 E5 @%s %%15 %s:2 @ring %%8 B4 E5 @%s %%15 %s @ring %%8 E5 @%s %%14 %s:2 @ring %%8 B4 E5'
     kinds = ('strumm', 'strum', 'strum', 'strum')
+
     def chime(n):
         return ' '.join(st % ((k, r) * 5) for _ in range(n) for k, r in zip(kinds, low))
     kit = '%14 k . h g s . h k g k h g s . h g'
     kit2 = '%14 k . h g s . h k g k h g s . s s'
     b1 = ['R:6 R:2 -:2 R:2 5:4', 'R:6 R:2 -:2 R:2 5:4', 'R:6 R:2 -:2 R:2 5_:4', 'R:6 R:2 R:2 R:2 5_:2 w:2']
-    pick_ = '-:10 @high %15 G#4:2 G#4:2 B4:2'
-    intro = Sec('drums', 'E A E', '-:16 | -:16 | ' + pick_,
-                '-:16 ' + ' '.join(st % ((k, r) * 5) for k, r in zip(kinds[1:3], low[1:3])), '.:48', '%14 x . h g s . h k g k h g s . h g ' + kit + ' ' + kit2)
-    # don't let it drop ... don't let it stop (three words, then the jump, and hold on; twice)
-    p1 = 'A5:8 ~G#5:4 ~F#5:4 | ~E5:8 -:2 %15 A4:2 A4:2 B4:2 | G#5:8 ~F#5:4 ~E5:4 | ~B4:8 -:2 %15 G#4:2 G#4:2 B4:2'
-    p2 = 'A5:8 ~B5:4 ~A5:4 | ~E5:8 -:2 %15 A4:2 A4:2 B4:2 | E5:8 ~F#5:4 ~G#5:4 | ~B4:8 -:8'
+    intro = Sec('drums', 'E', '-:12 @high %15 A4:2 B4:2', st % (('strum', 'E2') * 5), '.:16', '%14 x . h g s . h k g k h g s . s s')
+    # two little steps, the leap, and hold it; every other bar, until it goes somewhere else
+    p1 = 'B4:3 ~F#5 ~G#5:12 | .:9 ~F#5:3 A4:2 B4:2 | B4:3 ~F#5 ~G#5:12 | .:7 ~F#5:5 A4:2 B4:2'
+    p2 = 'B4:3 ~F#5 ~G#5:12 | .:9 ~F#5:3 A4:2 B4:2 | B4:3 ~F#5 ~G#5:4 ~A5:4 ~B5:4 | .:6 ~G#5:4 ~E5:6'
+    p3 = 'B4:3 ~F#5 ~G#5:12 | .:9 ~F#5:3 A4:2 B4:2 | B4:3 ~F#5 ~G#5:6 ~A5:3 ~G#5:3 | ~E5:9 -:3 A4:2 B4:2'
     cc = loop + ' ' + loop
-    chorus = Sec('chorus', cc, '@high %15 ' + p1 + ' | ' + p2, chime(2), '%15 ' + bass(cc, b1, 'E2'),
-                 '%14 x . h g s . h k g k h g s . h g ' + rep(kit, 2) + ' ' + kit2 + ' ' + rep(kit, 3) + ' ' + kit2)
-    ve = ('B4 B4 B4:2 A4:2 B4:4 -:6 | -:2 A4 A4 A4 B4 C#5:2 B4:2 A4:2 B4 A4 F#4:2 | G#4:2 ~E4:6 -:8 | -:16 |'
-          ' B4 B4 B4:2 A4:2 C#5:4 -:6 | -:2 A4 A4 A4 B4 C#5:2 B4:2 C#5:2 E5 C#5 B4:2 | ~G#4:8 -:8 | ' + pick_)
+    first = '%14 x . h g s . h k g k h g s . h g '
+    chorus = Sec('chorus', cc, '@high %15 ' + p1 + ' | ' + p2, chime(2), '%15 ' + bass(cc, b1, 'E2'), first + rep(kit, 2) + ' ' + kit2 + ' ' + rep(kit, 3) + ' ' + kit2)
+    # and down low, every line starts late and slides off its own end
+    ve = ('-:4 E5:2 C#5:2 C#5 C#5 ~B4:6 | -:4 E5:2 C#5:2 C#5 ~A4:3 -:4 | -:2 A4:2 ~G#4:8 -:4 | -:16 |'
+          ' -:4 E5:2 C#5:4 ~B4:2 ~A4:4 | -:4 E5:2 C#5:2 B4:2 ~C#5:2 ~A4:4 | -:2 B4:2 ~G#4:8 -:4 | -:12 @high %15 A4:2 B4:2')
     verse = Sec('verse', cc, '@chip2 %15 ' + ve, chime(2), bass(cc, b1, 'E2'), rep(kit, 3) + ' ' + kit2 + ' ' + rep(kit, 3) + ' ' + kit2)
-    big = Sec('chorus2', cc, '@high %15 ' + p2.replace('~B4:8 -:8', '~B4:8 -:2 %15 G#4:2 G#4:2 B4:2') + ' | ' + p1.replace('~B4:8 -:2 %15 G#4:2 G#4:2 B4:2', '~B4:8 -:8'),
-              chime(2), bass(cc, b1, 'E2'), '%15 x . h g S . h k g k h g S . h g ' + rep('%15 k . h g S . h k g k h g S . h g', 6) + ' k . h . S . S S T . T t t t s s')
-    return make('High and Not Dry', [(10, 11)], ['high', 'ring', 'bass', 'drums'], [intro, chorus, verse, big], loop=1, mvol=0x7F,
-                echo=(0x20, 0x38, 3))
+    last = Sec('chorus again', loop, '@high %15 ' + p3, chime(1), bass(loop, b1, 'E2'), rep(kit, 3) + ' k . h . S . S S T . T t t t s s')
+    return make('High and Not Dry', [(10, 11)], ['high', 'ring', 'bass', 'drums'], [intro, chorus, verse, last], loop=1, front=True, mvol=0x7F, echo=(0x20, 0x38, 3))
 
 
 # ---------------------------------------------------------------------------
 # 6 penny - "Hide Yo Flies" (after the Bed Intruder Song). G minor at 150,
-# claps on three, Gm Gm Cm Dm. Three notes, three notes, three notes, three
-# notes, and then everybody out here.
+# claps on three, Gm Gm Cm Dm. Three notes down, three notes up, three notes
+# down, three notes up, and then everybody out here.
 
 def hide_yo_flies():
     loop = 'Gm Gm Cm Dm'
@@ -442,36 +433,36 @@ def hide_yo_flies():
     trap = '%15 k . h . h . h k c . h . k . h h'
     trap2 = '%15 k . h . h . h k c . h . c h h h'
     bl = ['R:6 R:2 -:2 R:2 8:2 R:2', 'R:6 R:2 -:2 R:2 5:2 <:2']
-    hide = ('^0 D5:2 D5:2 G5:4 D5:2 D5:2 F5:4 | D5:2 D5:2 G5:4 D5:2 D5:2 Bb5 ~A5 ~G5 ~F5 |'
-            ' Eb5:2 Eb5:2 Eb5 Eb5 C5 C5 Eb5 Eb5 F5 F5 G5:2 Eb5:2 | F5 F5 D5:2 F5:2 A5:2 ~G5 ~F5 ~D5:2 -:4')
-    hide2 = ('D5:2 D5:2 G5:4 D5:2 D5:2 F5:4 | D5:2 D5:2 Bb5:4 D5:2 D5:2 Bb5 ~C6 ~Bb5 ~G5 |'
-             ' Eb5:2 Eb5:2 Eb5 Eb5 G5 G5 Bb5 Bb5 G5 G5 F5:2 Eb5:2 | F5 F5 A5:2 F5:2 D5:2 ~F5 ~A5 ~D5:2 -:4')
-    intro = Sec('intro', 'Gm Dm', '@tune %15 ^0 -:2 G4 Bb4:2 Bb4 Bb4 Bb4 C5:2 D5 ~C5 ~Bb4 -:3 | -:1 D5 F5:2 F5 F5 D5 D5 F5:2 A5 ~G5 ~F5 ~D5:2 -:1', '@piano ' + fig([pad[0], pad[3]], pf),
+    # down three, up three; down three, up three; and one long tangle for everybody out here
+    kids = 'C5:2 Bb4:3 G4:3 C5:3 Eb5:2 D5:3'
+    wife = 'C5:2 Bb4:3 G4:3 C5:3 F5:2 ~D5:3'
+    hide = kids + ' | ' + wife + ' | C5:2 Bb4:3 G4:3 -:2 G4 G4 Bb4:2 C5:2 | D5 D5 D5 C5 D5 D5 C5 A4 F4:2 A4 ~G4:3 -:2'
+    hide2 = kids + ' | ' + wife + ' | Eb5:2 D5:3 C5:3 -:2 C5 C5 Eb5:2 G5:2 | F5 F5 F5 D5 F5 F5 D5 C5 A4:2 C5 ~D5:3 -:2'
+    intro = Sec('intro', 'Gm Dm', '@tune %15 ^0 -:5 Bb4:2 C5 D5:8 | C5:4 Bb4:4 A4:2 C5 ~A4:3 -:2', '@piano ' + fig([pad[0], pad[3]], pf),
                 '.:16 D2:4 -:4 D2:2 D2:2 F2:2 F#2:2', '%15 k . . . . . . . c . . . . . . . k . . . c . . . c . c . c c c c')
-    hook = Sec('hook', c2, '@chip %15 ' + hide + ' | ' + hide2, '@piano ' + fig(pad * 2, pf), bass(c2, bl, 'D2'),
+    hook = Sec('hook', c2, '@chip %15 ^0 ' + hide + ' | ' + hide2, '@piano ' + fig(pad * 2, pf), bass(c2, bl, 'D2'),
                '%15 x . h . h . h k c . h . k . h h ' + trap + ' ' + trap + ' ' + trap2 + ' ' + rep(trap, 3) + ' ' + trap2)
-    v = ('G4:2 G4:2 G4 Bb4:2 G4 Bb4:2 C5:2 D5 ~C5 ~Bb4:2 | -:4 G4:2 Bb4:2 C5:2 D5:2 Bb4 ~G4:3 |'
-         ' G4 G4 G4 C5:2 C5 Eb5:2 D5:2 C5:2 Bb4 ~C5 ~G4:2 | A4:2 A4:2 D5:2 F5:2 ~D5 ~C5 ~A4:2 -:4')
-    verse = Sec('verse', c2, '@chip2 ' + v + ' | ' + v.replace('-:4 G4:2 Bb4:2 C5:2 D5:2 Bb4 ~G4:3', '-:4 G4:2 Bb4:2 D5:2 F5:2 D5 ~Bb4:3'), '@piano ' + fig(pad * 2, pf), bass(c2, bl, 'D2'),
+    v = ('Bb4:5 -:3 C5:2 Bb4:2 G4:2 -:2 | Bb4:5 -:3 C5:2 Bb4:3 ~G4:3 | Eb5:2 D5:2 C5:3 Bb4 ~G4:4 -:4 | A4:2 A4:2 D5:3 C5:3 ~A4:4 -:2')
+    verse = Sec('verse', c2, '@tune ' + v + ' | ' + v.replace('Bb4:5 -:3 C5:2 Bb4:3 ~G4:3', 'D5:5 -:3 F5:2 D5:3 ~Bb4:3'), '@piano ' + fig(pad * 2, pf), bass(c2, bl, 'D2'),
                 rep(trap, 3) + ' ' + trap2 + ' ' + rep(trap, 3) + ' ' + trap2)
     cc = 'Eb Dm Cm Gm Eb Dm Cm F'
-    conf = ('G5:3 G5:3 F5:2 G5:4 -:4 | F5:3 F5:3 Eb5:2 D5:4 -:4 | Eb5:2 Eb5:2 F5:2 G5:2 ~F5 ~Eb5 ~C5:2 Eb5:4 | D5:6 ~Bb4:2 G4:4 -:4 |'
-            ' G5:3 G5:3 F5:2 G5:4 Bb5:4 | A5:3 A5:3 F5:2 D5:4 -:4 | Eb5:2 Eb5:2 F5:2 G5:2 ~Bb5 ~G5 ~Eb5:2 C5:4 | F5 F5 F5 F5 A5 A5 A5 A5 C6 ~Bb5 ~A5 ~F5 C5:4')
+    conf = ('Eb5:2 Bb4:3 C5 D5:4 G5:3 ~F5:3 | D5:3 Bb4:2 C5:3 A4:4 A4:2 -:2 | Eb5:2 Eb5:2 F5:2 G5:2 ~F5 ~Eb5 ~C5:2 Eb5:4 | D5:6 ~Bb4:2 G4:4 -:4 |'
+            ' Eb5:2 Bb4:3 C5 D5:4 G5:3 ~Bb5:3 | A5:3 F5:2 G5:3 D5:4 D5:2 -:2 | Eb5:2 Eb5:2 F5:2 G5:2 ~Bb5 ~G5 ~Eb5:2 C5:4 | F5 F5 F5 F5 A5 A5 A5 A5 C6 ~Bb5 ~A5 ~F5 C5:4')
     four = '%15 k . o . c . o . k . o . c . o .'
     chorus = Sec('chorus', cc, '@tune ' + conf, '@stab ' + fig(['Eb3 G3 Bb3 Eb4', 'D3 F3 A3 D4', 'C3 Eb3 G3 C4', 'D3 G3 Bb3 D4', 'Eb3 G3 Bb3 Eb4', 'D3 F3 A3 D4', 'C3 Eb3 G3 C4', 'C3 F3 A3 C4'],
                                                               '%13 . . 4 . . . 3 . . . 4 . . . 2 3'), bass(cc, ['R . R . 8 . R . R . R . 8 . 5 .'], 'C2'),
                  '%15 x . o . c . o . k . o . c . o . ' + rep(four, 6) + ' k . o . c . o . c . c . c c c c')
-    return make('Hide Yo Flies', [(6, 6)], ['tune', 'piano', 'wow', 'drums'], [intro, hook, verse, hook, chorus], loop=1, mvol=0x78, echo=(0x18, 0x28, 3))
+    return make('Hide Yo Flies', [(6, 6)], ['tune', 'piano', 'wow', 'drums'], [intro, hook, verse, hook, chorus], loop=1, front=True, mvol=0x7F, echo=(0x18, 0x28, 3))
 
 
 # ---------------------------------------------------------------------------
 # 7 dive - "O-Freeze-Lia" (after The Lumineers, "Ophelia"). F major at 75, half
 # a bar each of Dm and B flat and a whole one of F. Boots on the beat, both
-# hands of a pub piano between them; one long OH, the name, then the story.
+# hands of a pub piano between them; one long OH that comes in late, two steps
+# down onto the boot for the name, then the story.
 
 def o_freeze_lia():
     loop = 'Dm+Bb F Dm+Bb F'
-    # the right hand: whole chords between the boots (an F over the D is a D minor with company)
     df = '@block %15 F3 @honky %14 A4 - @block %15 F3 @honky %14 F4 - A4:2 @block %15 A#3 @honky %14 A#4 - @block %15 A#3 @honky %14 F4 - A#4:2'
     ff = '@block %15 F3 @honky %14 C5 - @block %15 F3 @honky %14 A4 - C5:2 @block %15 F3 @honky %14 D5 - @block %15 F3 @honky %14 C5 - A4 F4'
     df = df.replace('A#', 'Bb')
@@ -480,28 +471,28 @@ def o_freeze_lia():
     stomp = '%15 z . h . c . h z z . h . c . h .'
     stomp2 = '%15 z . h . c . h z z . h . c . c c'
     intro = Sec('intro', 'F', '-:16', ff, 'F2:4 C2:4 F2:4 F2:4', stomp2)
-    # OH -     o - FREEZE - lia ... (you went off the end of my dock, too SOON)
-    ch = ('F5:6 -:2 C5:4 C5:2 C5:2 | F5:4 C5:4 -:4 A4:2 C5:2 | D5:2 D5:2 C5:2 D5:4 C5:2 D5:4 | A4:4 ~F4:4 -:8 |'
-          ' F5:6 -:2 C5:4 C5:2 C5:2 | F5:4 C5:4 -:4 A4:2 C5:2 | D5:2 D5:2 C5:2 D5:2 F5:4 D5:2 F5:2 | ~A5:6 -:10')
+    # OH -     o - FREEZE - lia: in late, held, two steps down, and it lands on the boot
+    ch = ('-:6 F5:6 D5:4 | C5:5 -:7 A4:2 C5:2 | D5:2 D5:2 C5:3 C5:3 A4:2 D5:4 | C5:4 ~A4:4 -:8 |'
+          ' -:6 F5:6 D5:4 | C5:5 -:7 A4:2 C5:2 | D5:2 D5:2 C5:2 D5:3 F5:5 D5:2 | F5:3 ~G5:2 ~A5:5 -:6')
     c2 = loop + ' ' + loop
     roar = '%15 z . h . S . h z z . h . S . h .'
     hey = '%15 z . h . S . h z H . . . S . S S'
     big = Sec('chorus', c2, '@chip %15 ' + ch, p(4), b(c2), '%15 x . h . S . h z z . h . S . h . ' + rep(roar, 2) + ' ' + hey + ' ' + rep(roar, 3) + ' ' + hey)
-    # I ... I ... when I was colder
-    ve = ('A4:3 -:1 A4:3 -:5 D5:2 D5:2 | F5:2 D5:2 C5:4 A4:4 -:4 | A4:3 -:1 A4:3 -:5 D5:2 D5:2 | C5:2 D5:2 C5:4 F4:4 -:4 |'
-          ' A4:3 -:1 A4:3 -:5 D5:2 D5:2 | F5:2 D5:2 C5:4 A4:4 -:4 | D5:2 D5:2 F5:2 D5:2 F5:2 D5:2 Bb4:4 | C5:6 -:10')
+    # I ...... I ...... (and the room goes up at the end of it) when I was colder
+    ve = ('-:6 D5:6 ~C5 ~A4:3 | .:2 -:9 F5 ~G5:2 ~A5:2 | -:5 D5:7 ~C5 ~A4:3 | .:2 -:14 | D5:4 C5:4 A4:4 -:2 C5:2 | D5:5 -:5 A4:2 C5:2 D5:2 |'
+          ' D5:4 C5:4 A4:3 -:3 C5:2 | D5:4 ~F5:6 -:6')
     verse = Sec('verse', c2, '@chip2 %15 ' + ve, p(4), b(c2), rep(stomp, 3) + ' ' + stomp2 + ' ' + rep(stomp, 3) + ' z . h . c . h . %13 s . s . s s s s')
     cs = 'F+Bb F+C F+Bb F'
     brk = Sec('break', cs, '@harp %15 A5:4 F5:4 D5:4 F5:4 | A5:4 F5:4 G5:4 E5:4 | F5:8 D5:4 F5:4 | C5:8 -:8',
               '@block ' + ' '.join('%%15 -:2 %s:2 -:2 %s:2 -:2 %s:2 -:2 %s:2' % t for t in (('F3', 'F3', 'Bb3', 'Bb3'), ('F3', 'F3', 'C4', 'C4'), ('F3', 'F3', 'Bb3', 'Bb3'), ('F3', 'F3', 'F3', 'F3'))),
               b(cs), '%15 z . . . z . . . z . . . z . . . ' + stomp + ' ' + stomp + ' z . z . z . z . %13 s . s . %15 S S S S')
-    return make('O-Freeze-Lia', [(12, 12)], ['chip', 'block', 'bass', 'drums'], [intro, big, verse, big, brk], loop=2, front=True, mvol=0x7F, echo=(0x18, 0x28, 3))
+    return make('O-Freeze-Lia', [(12, 12)], ['chip', 'block', 'bass', 'drums'], [intro, big, verse, big, brk], loop=1, front=True, mvol=0x7F, echo=(0x18, 0x28, 3))
 
 
 # ---------------------------------------------------------------------------
 # 8 sunscreen - "Too Pale for Everyone" (after "She's Too Good for Everyone",
 # a comedy song by Break). B major at 130, three chords, one acoustic guitar
-# and a very sincere young man: B E B F#, a bar each.
+# and a very sincere young man who mostly has the one note: B E B F#, a bar each.
 
 def too_pale():
     loop = 'B E B F#'
@@ -510,125 +501,125 @@ def too_pale():
     b_ = ['R:6 R:2 5_:4 R:4', 'R:6 R:2 5_:4 5_:4']
     soft = '%12 k . j . r . j . k k j . r . j .'
     kit = '%14 k . h . s . h . k k h . s . h .'
-    intro = Sec('intro', 'B F#', '-:16 | -:14 @chip %15 B4:2', strum('B F#', st, 'E2'), '.:16 ' + bass('F#', 'R:6 R:2 5_:4 R:4', 'E2'), '.:16 ' + soft)
-    #      here he comes ...      it's mister   too pale for ev-ery-one
-    ve = ('F#5:8 -:4 D#5:2 C#5:2 | B4:4 G#4:4 B4:2 C#5:2 B4:4 | ~F#4:8 -:4 F#4:2 B4:2 | C#5:4 C#5:2 D#5:2 C#5:6 -:2 |'
-          ' F#5:4 D#5:2 F#5:4 D#5:2 B4:4 | E5:4 B4:2 G#4:2 B4:6 -:2 | D#5:2 D#5:2 C#5:2 B4:2 F#4:4 B4:4 | C#5:8 -:6 B4:2')
-    verse = Sec('verse', c2, '@chip %15 ' + ve, strum(c2, st, 'E2'), bass(c2, b_, 'E2'), rep(soft, 7) + ' %12 k . j . r . r . %13 s . s . t . t .')
-    # (too) PALE for EV-ry-ONE / and he for-got to do his ears
-    hook = ('D#5:4 F#5:4 D#5:2 F#5:2 G#5:4 | E5:8 -:4 B4:2 B4:2 | D#5:2 D#5:2 C#5:2 D#5:2 F#5:4 D#5:4 | C#5:8 -:6 B4:2 |'
-            ' D#5:4 F#5:4 D#5:2 F#5:2 G#5:4 | B5:8 -:4 G#5:2 G#5:2 | F#5:2 F#5:2 E5:2 D#5:2 C#5:2 D#5:2 B4:4 | C#5:4 F#5:4 -:6 B4:2')
-    chorus = Sec('chorus', c2, '@chip ' + hook, strum(c2, '%15 D . u . D . u u . u D . D . u u', 'E2'), bass(c2, ['R . R . R . R . R . R . 5 . R .', 'R . R . R . R . R . R . 5 . < .'], 'E2'),
-                 '%15 x . h . S . h . k k h . S . h . ' + rep(kit, 6) + ' %15 k . h . S . h . S . S . T T t t')
-    # but not me. (not me.) ... because he thinks he might have a chance of a tan
+    intro = Sec('intro', 'B F#', '-:16 | -:16', strum('B F#', st, 'E2'), '.:16 ' + bass('F#', 'R:6 R:2 5_:4 R:4', 'E2'), '.:16 ' + soft)
+    # too pale for ev-ery-one: nearly all of it on one note, very sincerely
+    hook = ('F#4:2 -:3 F#4:3 -:2 F#4:2 F#4:4 | -:4 G#4:4 A#4 ~B4:5 -:2 | F#4:2 -:6 F#4:3 ~F4 ~F#4:4 | G#4 ~A#4:6 - A#4:3 G#4:3 -:2 |'
+            ' D#4:3 -:3 F#4:3 -:3 F#4:2 F#4:2 | -:4 G#4:4 B4:4 ~D#5:4 | F#4:2 F#4:2 G#4:2 B4:2 D#5:6 -:2 | ~C#5:10 -:6')
+    chorus = Sec('chorus', c2, '@chip %15 ' + hook, strum(c2, st, 'E2'), bass(c2, b_, 'E2'), rep(soft, 7) + ' %12 k . j . r . r . %13 s . s . t . t .')
+    ve = ('B4 B4 B4:2 B4:2 A#4:2 B4:3 -:5 | B4 B4 B4:2 C#5:2 B4:2 G#4:3 -:5 | F#4 F#4 F#4:2 B4:2 B4:2 D#5:3 ~C#5:2 -:3 | C#5:2 B4:2 A#4:2 ~F#4:6 -:4 |'
+          ' B4 B4 B4:2 B4:2 A#4:2 B4:3 -:5 | B4 B4 B4:2 C#5:2 D#5:2 E5:3 -:5 | D#5 D#5 D#5:2 C#5:2 B4:2 D#5:3 ~B4:2 -:3 | C#5:4 F#5:8 -:4')
+    verse = Sec('verse', c2, '@chip %15 ' + ve, strum(c2, '%15 D . u . D . u u . u D . D . u u', 'E2'), bass(c2, ['R . R . R . R . R . R . 5 . R .', 'R . R . R . R . R . R . 5 . < .'], 'E2'),
+                '%15 x . h . S . h . k k h . S . h . ' + rep(kit, 6) + ' %15 k . h . S . h . S . S . T T t t')
     cs = 'B E B F#'
-    stop = Sec('not me', cs, 'D#5:4 C#5:4 ~B4:4 -:4 | -:4 G#4:4 ~E4:4 -:4 | @high D#5:4 E5:4 ~F#5:8 | ~G#5:4 ~F#5:8 -:2 @chip %15 B4:2',
+    stop = Sec('not me', cs, 'D#5:4 C#5:4 ~B4:4 -:4 | -:4 G#4:4 ~E4:4 -:4 | @high D#5:4 E5:4 ~F#5:8 | ~G#5:4 ~F#5:8 -:4',
                strum('B E', '%14 D:4 D:4 D:4 -:4', 'E2') + ' ' + strum('B F#', '%10 D . . . . . . . D . . . . . . .', 'E2'), 'B2:12 -:4 E2:12 -:4 B2:16 F#2:16',
                '%13 k . . . r . . . . . . . . . r . . . . . r . . . . . . . . . . . ' + '.:24 %12 s . s . s s s s')
-    return make('Too Pale for Everyone', [(7, 7)], ['chip', 'strum', 'bass', 'drums'], [intro, chorus, verse, chorus, stop], loop=1, mvol=0x7F, echo=(0x14, 0x24, 3))
+    return make('Too Pale for Everyone', [(7, 7)], ['chip', 'strum', 'bass', 'drums'], [intro, chorus, verse, chorus, stop], loop=1, front=True, mvol=0x7F, echo=(0x14, 0x24, 3))
 
 
 # ---------------------------------------------------------------------------
 # 9 standings - "Decent Times" (after Marcy Playground, "Good Times"). D at
-# 75 with the bass walking down under it: D, C#, B, F#, G, then the odd one
-# (B flat) and home by A.
+# 75. The chorus slides up into every note, falls off it, and then climbs a
+# step at a time (D A, G F#, twice; Bm F#, G). The verse comes down the stairs
+# with the bass under it: D, C#, B, F#, G, then the odd one (B flat) and home by A.
 
 def decent_times():
-    fall = 'D+A/C# Bm+F# G Bb+A'
-    f2 = fall + ' ' + fall
     amble = '%14 1 . 3 4 -:2 3 4 1 . 3 4 -:2 %11 4 3'
     lazy = '%13 k . . h s . h . . k k . s . h .'
     lazy2 = '%13 k . . h s . h k . k . h s . h h'
     b_ = ['R:6 R:2 R:6 <:2', 'R:6 R:2 R:4 R:2 <:2', 'R:6 5_:2 R:4 5:4', 'R:6 R:2 R:4 R:2 5_:2']
-    ve = ('@chip %15 F#5:6 ~E5:6 -:4 | -:2 D5:2 D5:2 D5:2 C#5:2 C#5:2 A#4:4 | B4:6 ~G4:6 -:4 | -:2 D5:2 D5:2 F5:2 E5:2 C#5:2 A4:4 |'
-          ' F#5:6 ~A5:6 -:4 | -:2 D5:2 D5:2 F#5:2 C#5:2 C#5:2 A#4:4 | B4:6 ~D5:6 -:4 | -:2 F5:2 F5:2 D5:2 E5:2 C#5:2 A4:4')
-    verse = Sec('verse', f2, ve, '@ring ' + pick(f2, amble, 'E2'), bass(f2, b_, 'E2'), '.:56 %12 s . s . t . t . ' + rep(lazy + ' ' + lazy2, 1) + ' ' + lazy + ' %13 k . . h s . h k s . s . T . t .')
-    cc = 'D+A Bm+G D+A Bm+G D+A Bm+G Bm+F# G+A'
-    #    de-cent times                    de-cent times ...
-    co = ('F#5:3 A5:3 F#5:2 ~E5:6 -:2 | D5:3 F#5:3 D5:2 ~B4:6 -:2 | F#5:3 A5:3 B5:2 ~A5:4 E5:4 | D5:2 E5:2 F#5:2 D5:2 G5:6 -:2 |'
-          ' F#5:3 A5:3 F#5:2 ~E5:6 -:2 | D5:3 F#5:3 A5:2 ~G5:6 -:2 | F#5:4 D5:4 C#5:4 F#5:4 | G5:4 F#5:2 G5:2 A5:4 ~E5:4')
-    chorus = Sec('chorus', cc, '@chip ' + co, strum(cc, '%13 D . . u D . u u D . . u D . u .', 'E2'), bass(cc, ['R:3 R:3 R:2 R:3 R:3 R:2'], 'E2'),
+    cc = 'D+A G+F# D+A G+F# Bm+F# G D+A Bm+G'
+    # good times: over the top and down, a shrug; again; and then every one a step higher than the last
+    co = ('^2 G4 ~A4:2 F#4:3 ~E4:2 E4:5 D4:3 | .:4 -:4 E4:4 ~F#4:4 | G4 ~A4:2 - F#4:3 ~E4 E4:5 D4:3 | .:4 -:5 E4:4 ~D4:2 E4 |'
+          ' ~F#4:5 - G#4:2 ~A#4:6 -:2 | A4 ~B4:4 - C#5 ~D5:7 F#5:2 | .:4 ~E5:3 ~D5:5 -:4 | B4:4 A4:2 F#4:2 G4:6 -:2')
+    amb = lambda c: strum(c, '%13 D . . u D . u u D . . u D . u .', 'E2')
+    chorus = Sec('chorus', cc, '@chip %15 ' + co, amb(cc), bass(cc, ['R:3 R:3 R:2 R:3 R:3 R:2'], 'E2'),
                  '%14 x . h . S . h k . k h . S . h . ' + rep('%14 k . h . S . h k . k h . S . h .', 6) + ' %14 k . h . S . h k S . S . T T t t')
-    return make('Decent Times', [(12, 12)], ['chip', 'ring', 'bass', 'drums'], [verse, chorus], loop=0, mvol=0x7F, echo=(0x1C, 0x30, 3))
+    fall = 'D+A/C# Bm+F# G Bb+A'
+    f2 = fall + ' ' + fall
+    # one line down the stairs, a flat one, and home; then again, late, and not quite
+    ve = ('@chip2 %15 -:2 D5:2 C#5:2 B4:2 G#4:2 B4:2 F#4:4 | -:5 F#4:2 F#4:2 F#4:2 F#4:3 - E4 | ~D4:7 -:9 | -:5 A4:3 D5:2 B4 ~D5 C#5:2 B4:2 |'
+          ' A4 ~B4:3 F#4:5 -:3 C#4:2 D4 E4 | F#4:6 E4:3 ~D4:4 -:3 | -:4 E4:2 F#4:2 A4:4 ~B4:4 | Bb4:6 ~A4:6 -:4')
+    verse = Sec('verse', f2, ve, '@ring ' + pick(f2, amble, 'E2'), bass(f2, b_, 'E2'), lazy + ' ' + lazy2 + ' ' + lazy + ' ' + lazy2 + ' ' + lazy + ' ' + lazy2 + ' ' + lazy + ' %13 k . . h s . h k s . s . T . t .')
+    door = Sec('in', 'D+A', '-:16', '@ring ' + pick('D+A', amble, 'E2'), bass('D+A', b_, 'E2'), '.:8 %12 s . s . t . t .')
+    return make('Decent Times', [(12, 12)], ['chip', 'ring', 'bass', 'drums'], [door, chorus, verse], loop=1, front=True, mvol=0x7F, echo=(0x1C, 0x30, 3))
 
 
 # ---------------------------------------------------------------------------
 # 10 podium - "The Old A-Frame" (after Barenaked Ladies, "The Old
 # Apartment"). B flat at 80: B flat and F for half a bar each, a bar of E
-# flat, eight syllables a bar and seven to answer. Then the questions: three
-# short ones, and one that won't stop. The door first,
-# then the questions, and the brass has its say when everybody's out of breath.
+# flat. One bar of words, one bar of band, all the way down the hall. Then the
+# questions: two short ones with a hole after each, and one that won't stop.
+# The brass has its say when everybody's out of breath.
 
 def the_old_a_frame():
     loop = 'Bb+F Eb Bb+F Eb'
     c2 = loop + ' ' + loop
-    # broke in-to the old A-frame lodge / this is where we used to sleep
-    a1 = 'D5:2 D5:2 C5:2 Bb4:2 C5:2 C5:2 F5:2 C5:2 | Eb5:2 D5:2 C5:2 Bb4:2 C5:2 Bb4:2 G4:2 -:2'
-    a2 = 'D5:2 D5:2 F5:4 C5:2 C5:2 F5:2 A5:2 | G5:2 F5:2 Eb5:2 D5:2 Eb5:2 C5:2 Bb4:2 -:2'
+    # one bar of words, one bar of band
+    l1 = 'D5:2 D5:2 C5:2 C5 C5 ~D5:3 C5:2 Bb4:3 | -:16'
+    l2 = 'D5 Eb5 F5:2 F5:2 C5 C#5 Bb4:7 - | -:16'
+    l4 = 'C#5 Eb5 F5:2 F5:2 C5 C5 D5:2 ~F5:5 - | -:16'
+    l3 = 'D5:2 D5:2 C5:2 C5 C5 ~D5:3 F5:2 D5:3 | -:16'
     drv = '%15 k . h . S . h . k k h . S . h .'
     drv2 = '%15 k . h . S . h k . k h . S . S S'
-    # the guitar: one hit, then the scratch
     hit = '%15 D . . u D . u u D . . u D . u u'
     eight = lambda c: bass(c, ['R . R . R . R . R . R . R . < .', 'R . R . R . R . R . R . 5 . 5 .'], 'E2')
     st = lambda c: strum(c, hit, 'E2')
     jab = lambda c: strum(c, ['%15 D:3 D -:4 D:3 D -:4', '%15 D:3 D -:4 D:2 D:2 d d D:2'], 'E2', 'crunch')
-    fan = Sec('door', loop, '@chip %15 ' + a1 + ' | ' + a2, jab(loop), eight(loop), '%15 x . h . S . h . k k h . S . h . ' + drv + ' ' + drv + ' %15 k . h . S . S S S . S . T T t t')
-    verse = Sec('verse', c2, '@chip %15 ' + ' | '.join((a1, a2, a1, a2)), st(c2), eight(c2),
-                '%15 x . h . S . h . k k h . S . h . ' + drv2 + ' ' + rep(drv + ' ' + drv2, 3))
+    fan = Sec('door', loop, '@chip %15 ' + l1 + ' | ' + l2, jab(loop), eight(loop), '%15 x . h . S . h . k k h . S . h . ' + drv2 + ' ' + drv + ' %15 k . h . S . S S S . S . T T t t')
+    verse = Sec('verse', loop, '@chip %15 ' + l3 + ' | ' + l4, st(loop), eight(loop), '%15 x . h . S . h . k k h . S . h . ' + drv2 + ' ' + drv + ' ' + drv2)
     cc = 'Gm+F Eb Gm+F Eb Gm+F Eb Bb+F Eb'
-    # why did you paint the porch? / why did you mow the moss? / why did you ... (and then all in one breath)
-    why = ('Bb4:2 Bb4 Bb4 D5:4 ~C5:2 A4:4 -:2 | Bb4:2 Bb4 Bb4 Eb5:4 ~D5:2 Bb4:4 -:2 |'
-           ' G5:2 G5 G5 F5:2 D5:2 F5:2 F5 F5 C5:2 D5:2 | Eb5:2 Eb5 Eb5 G5:2 F5:2 Eb5:2 F5:2 G5:4 |'
-           ' Bb4:2 Bb4 Bb4 G5:4 ~F5:2 C5:4 -:2 | Bb4:2 Bb4 Bb4 Eb5:4 ~F5:2 G5:4 -:2 |'
-           ' Bb5:2 Bb5 Bb5 A5:2 F5:2 A5:2 A5 A5 F5:2 C5:2 | Eb5:2 D5:2 C5:2 Bb4:2 C5:2 D5:2 Bb4:2 -:2')
-    chorus = Sec('chorus', cc, '@chip ' + why, strum(cc, ['%15 D:4 -:4 D:4 -:4', '%15 D:4 -:4 D:2 D:2 -:4'] * 2 + ['D . D . d . D . D . D . d . D D'] * 4, 'E2', 'crunch'), bass(cc, ['R . R . 8 . R . R . R . 8 . < .'], 'E2'),
+    # WHY did you ... / WHY did you ... / and one that forgets to stop, all the way back to the first line
+    why = ('C5 ~D5:3 ~C5 Bb4:3 -:2 Bb4:5 - | -:16 | C5 ~D5:3 ~C5:4 C5 ~D5 Bb4:4 G4:2 | -:16 | C5 ~Eb5:3 ~C5:3 - C5:2 C5:2 C5:4 |'
+           ' C5:2 Bb4:2 Bb4:2 C5:2 Eb5:4 ~D5:2 Bb4:2 | ' + l2.replace('| -:16', '| -:8 Bb4:2 C5:2 D5:4'))
+    chorus = Sec('chorus', cc, '@chip %15 ' + why, strum(cc, ['%15 D:4 -:4 D:4 -:4', '%15 D:4 -:4 D:2 D:2 -:4'] * 2 + ['D . D . d . D . D . D . d . D D'] * 4, 'E2', 'crunch'), bass(cc, ['R . R . 8 . R . R . R . 8 . < .'], 'E2'),
                  '%15 x . h . S . h . k k h . S . h H ' + rep('%15 k . h . S . h . k k h . S . h .', 5) + ' ' + drv + ' k . h . S . S S S . S . T T t t')
     ck = 'Gm+F Bb+Eb Eb+F Bb+Eb'
     brk = Sec('hole in the door', ck, '@brass %15 D5:4 ~G5:4 ~F5:4 C5:4 | D5:4 F5:4 ~Eb5:8 | G5:4 Bb5:4 ~A5:4 F5:4 | F5:4 D5:4 ~Eb5:4 -:4',
               '@ring ' + pick(ck, '%15 1 3 4 5 6 5 4 3 1 3 4 5 6 5 4 5', 'E2'), bass(ck, ['R:8 R:8'], 'E2'),
               '%13 x . . . r . . . k . . . r . . . k . . . r . . . k . . . r . . . k . . . r . . . k . . . r . . . %14 s . s . s . s . %15 S S S S T T t t')
-    return make('The Old A-Frame', [(11, 11)], ['chip', 'strum', 'bassp', 'drums'], [fan, chorus, verse, chorus, brk], loop=0, mvol=0x7F, swell=0x40,
-                echo=(0x18, 0x24, 3))
+    return make('The Old A-Frame', [(11, 11)], ['chip', 'strum', 'bassp', 'drums'], [fan, verse, chorus, verse, chorus, brk], loop=0, front=True, mvol=0x7F, swell=0x40, echo=(0x18, 0x24, 3))
 
 
 # ---------------------------------------------------------------------------
 # 11 credits - "Brief Chapter" (after Mother Mother, "Grief Chapter"). C at
-# 139 for the photo album: C C F G, twice, and then the bass goes down the
-# cellar stairs a half step at a time, A G# G F# F, with everyone looking
-# down after it, and comes up smiling. A piano first, then the whole porch.
+# 139 for the photo album: F G C C, twice, and then the bass goes down the
+# cellar stairs a half step at a time, A G# G F# F, and comes up smiling. The
+# tune sighs twice, runs up the scale and tips over the top. A piano first, then
+# the whole porch.
 
 def brief_chapter():
-    va = 'C C F G C C F G'
+    va = 'F G C C F G C C'
     vd = 'Am E/G# Am/G F#dim F Fm C C'
     pn = ['%14 1 . 3 . 4 . 3 . 5 . 3 . 4 . 3 .', '%14 1 . 3 . 4 . 3 . 5 . 4 . 3 . 4 .']
-    t1 = ('E5:3 E5:3 D5:2 E5:2 G5:4 -:2 | E5:3 E5:3 D5:2 C5:4 -:4 | F5:3 F5:3 E5:2 F5:2 A5:4 ~G5:2 | ~D5:8 -:4 D5:2 D5:2 |'
-          ' E5:3 E5:3 D5:2 E5:2 G5:4 -:2 | C6:3 B5:3 G5:2 E5:4 -:4 | F5:3 F5:3 E5:2 D5:2 C5:4 ~D5:2 | ~D5:8 -:4 D5:2 E5:2')
-    t2 = ('A5:8 E5:4 C5:4 | G#5:8 E5:4 B4:4 | G5:8 E5:4 C5:4 | F#5:8 C5:4 A4:4 | F5:4 F5:2 E5:2 F5:4 A5:4 | Ab5:8 ~F5:4 C5:4 | G5:6 ~E5:6 -:4 |')
-    t2a, t2b = t2 + ' -:16', t2 + ' -:4 C5:4 D5:4 E5:4'
-    stairs = lambda c: bass(c, ['R:6 R:2 R:4 R:4'], 'E2')
-    alone = Sec('piano', 'C C F G', '@high %14 ' + ' | '.join(t1.split(' | ')[:3] + ['~D5:8 -:8']), '@piano ' + pick('C C F G', pn, 'E2'), '.:64', '.:64')
-    down = Sec('stairs', vd, '@high %14 ' + t2a, '@piano ' + pick(vd, pn, 'E2'), '%13 ' + stairs(vd),
-               '.:64 ' + rep('%10 k . . . r . . . k . . . r . . .', 3) + ' %11 k . k . r . r . %13 s . s . s s s s')
+    # a sigh, another, then the run up the scale and off the top of it
+    run = '-:4 C5:4 B4:4 ~Bb4:2 - G4 | G4 D5:4 - C5:2 B4:2 ~G4:4 -:2 | G4:2 G4:4 A4:3 B4:3 C5:4 | D5:4 ~E5:3 - C5:4 ~B4:2 -:2'
+    t1 = run + ' | -:4 G#4 A4 B4 C5:2 B4:3 ~Bb4:3 - | G4 D5:2 A4:3 G4:3 B4:5 -:2 | G4:2 G4:2 A4:3 B4:3 C5:2 D5:4 | ~E5:4 ~G5:6 -:6'
+    # down the cellar stairs without looking down once, and the swoop at the bottom of them
+    t2 = ('A4:4 G#4:2 A4 B4:3 A4:2 B4 C5:3 | G#4:2 A4:3 ~B4:3 - B4:3 ~A4:2 G#4:2 | G4:3 A4:2 - B4:2 C5 D5:2 ~A4:5 | A4:3 A4 -:2 A4 C5:2 A4:5 F#4:2 |'
+          ' C5:2 A4 C5:6 - C5:4 C5:2 | C5:4 ~Ab4:6 -:6 | -:4 D5:3 E5 ~D5:2 ~C5:6 | .:6 -:10')
+    alone = Sec('piano', 'F G C C', '@high %14 ' + run, '@piano ' + pick('F G C C', pn, 'E2'), '.:32 %12 ' + bass('C C', ['R:6 R:2 R:4 R:4'], 'E2'),
+                rep('%10 k . . . r . . . k . . . r . . .', 3) + ' %11 k . k . r . r . %13 s . s . s s s s')
     march = '%14 k . h . s . h . k . h k s . h .'
     march2 = '%14 k . h . s . h . k . h k s . s s'
     kit = '%14 x . h . s . h . k . h k s . h . ' + rep(march, 2) + ' ' + march2 + ' ' + rep(march, 3) + ' ' + march2
     st = 'D . . . D . u . D . u . D . u u'
     band = Sec('band', va, '@chip %15 ' + t1, strum(va, st, 'E2'), '%15 ' + bass(va, ['R:4 5_:4 R:4 5_:4', 'R:4 5_:4 R:4 5_:2 <:2'], 'E2'), kit)
-    down2 = Sec('stairs2', vd, '@chip %15 ' + t2b, '@piano %15 ' + pick(vd, ['%15 1 . 3 4 5 . 4 3 1 . 3 4 5 . 4 3'], 'E2'), bass(vd, ['R . R . R . R . R . R . R . R .'], 'E2'), kit)
-    cg = 'Gm Gm C/E C Gm Gm C/E G'
+    down2 = Sec('stairs2', vd, '@chip %15 ' + t2, '@piano %15 ' + pick(vd, ['%15 1 . 3 4 5 . 4 3 1 . 3 4 5 . 4 3'], 'E2'), bass(vd, ['R . R . R . R . R . R . R . R .'], 'E2'), kit)
+    cg = 'Gm C/E Gm C C/E C Gm G'
+    # one long one, and it falls the whole way down and climbs back out
     br = Sec('clouds part', cg,
-             '@ah %15 Bb4:4 D5:4 G5:8 | ~F5:4 ~D5:4 Bb4:8 | C5:4 E5:4 G5:8 | ~E5:12 -:4 | Bb4:4 D5:4 G5:4 Bb5:4 | ~A5:4 ~G5:4 D5:8 | E5:4 G5:4 C6:8 | ~B5:8 D5:4 E5:4',
+             '@ah %15 D5:13 -:1 D5:2 | ~C5:2 ~G4:8 A4:3 ~Bb4:3 | .:12 -:4 | G5:4 ~E5:12 | .:8 -:8 | -:4 C5:4 E5:4 G5:4 | ~Bb5:8 ~A5:4 ~G5:4 | ~D5:10 -:6',
              '@ring ' + pick(cg, '%15 1 3 4 5 6 5 4 3 1 3 4 5 6 5 4 5', 'E2'), bass(cg, ['R:12 5:4'], 'E2'),
              '%13 x . . . r . . . k . . . r . . . ' + rep('%13 k . . . r . . . k . . . r . . .', 5) + ' z . . . c . . . z . . . c . . . %14 s . s . s . s . %15 S S S S T T t t')
     porch = '%15 z . h . S . h . z . h z S . h c'
     pk = '%15 x . h . S . h . z . h z S . h H ' + rep(porch, 2) + ' z . h . S . h . H . . . S . S S ' + rep(porch, 3) + ' z . h . S . h . S . S . T T t t'
     allin = Sec('porch', va, '@chip %15 ' + t1, below(t1, va, 'C', 'ah', 14), bass(va, ['R . R . R . R . R . 5 . R . 8 .'], 'E2'), pk)
-    down3 = Sec('stairs3', vd, '@chip ' + t2b, strum(vd, 'D . . u D . u . D . u . D . u u', 'E2'), bass(vd, ['R . R . R . R . R . R . R . R .'], 'E2'), pk)
+    down3 = Sec('stairs3', vd, '@chip %15 ' + t2, strum(vd, 'D . . u D . u . D . u . D . u u', 'E2'), bass(vd, ['R . R . R . R . R . R . R . R .'], 'E2'), pk)
     ce = 'F Fm C C'
-    end = Sec('home', ce, '@high %14 A5:6 ~G5:2 F5:8 | Ab5:6 ~G5:2 F5:4 C5:4 | E5:6 ~D5:2 ~C5:8 | -:16', '@piano ' + pick(ce, ['%13 1 . 3 . 4 . 5 . 6 . 5 . 4 . 3 .'], 'E2'),
+    end = Sec('home', ce, '@high %14 C5:2 A4 C5:6 - C5:4 C5:2 | C5:4 ~Ab4:6 -:6 | -:4 D5:3 E5 ~D5:2 ~C5:6 | .:8 -:8', '@piano ' + pick(ce, ['%13 1 . 3 . 4 . 5 . 6 . 5 . 4 . 3 .'], 'E2'),
               '%12 ' + bass(ce, 'R:16', 'E2'), '%12 x:16 %9 r:16 r:16 r:8 r:8')
-    return make('Brief Chapter', [(7, 6)], ['high', 'piano', 'bass', 'drums'], [alone, down, band, down2, br, allin, down3, end], loop=0, mvol=0x7F,
-                echo=(0x20, 0x34, 3))
+    return make('Brief Chapter', [(7, 6)], ['high', 'piano', 'bass', 'drums'], [alone, band, down2, br, allin, down3, end], loop=0, front=True, mvol=0x7F, echo=(0x20, 0x34, 3))
 
 
 def lifted(name, chords, sec, k):

@@ -657,8 +657,12 @@ INST = {
     'lead':    ('BRASS',  64, 0xFD, 0xE4, 0x3C, 3),   # an electric guitar, singing
 }
 # the same voices turned up, for a tune that stands in front of its band (songs.make front=True)
-FRONT = {'chip': 0x70, 'chip2': 0x64, 'fiddle': 0x54, 'loon': 0x3C, 'ring': 0x66, 'lead': 0x50, 'block': 0x48}
+FRONT = {'chip': 0x70, 'chip2': 0x64, 'fiddle': 0x54, 'loon': 0x3C, 'ring': 0x66, 'lead': 0x50, 'block': 0x48,
+         'high': 0x7F, 'robo': 0x7F, 'tune': 0x5C, 'blip': 0x4E, 'ah': 0x54, 'brass': 0x48, 'harp': 0x44}
 INST.update({n + '+': INST[n][:4] + (v,) + INST[n][5:] for n, v in FRONT.items()})
+# and in front, a long note is held to its end instead of dying away under the band
+for _n, _r in (('chip', 0xC6), ('chip2', 0xC6), ('high', 0xE2)):
+    INST[_n + '+'] = INST[_n + '+'][:3] + (_r,) + INST[_n + '+'][4:]
 INST_ID = {n: i for i, n in enumerate(INST)}
 TUNE = {128: 0, 64: 1, 32: 2}
 CHORD_INST = {'strum': (0, 7, 12, 16, 19, 24), 'chick': (0, 7, 12, 16, 19, 24),
