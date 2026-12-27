@@ -1180,7 +1180,7 @@ def fuzz_one(job):
                 scene, scene_since = sc, t
             pc = r['pb'] << 16 | r['pc']
             problem = None
-            if v['frame'] == last_frame:
+            if v['frame'] == last_frame and (last_frame or t > 120):     # 0 while it boots: 68 frames
                 problem = 'NMI stopped: frame counter frozen'
             elif not ((r['pb'] & 0x7F) < 0x40 and r['pc'] >= 0x8000):
                 problem = 'CPU executing outside ROM code at %06X' % pc
