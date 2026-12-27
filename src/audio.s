@@ -95,6 +95,9 @@ DSP_FLG = $6C
 DSP_NON = $3D
 DSP_EON = $4D
 
+ECHO_OLD   = 16             ; frames: 240 ms and the part of a frame we come in on
+ECHO_CLEAR = 6              ; 64 ms, the same way
+
 spc_driver:
     .byte $E4,$F4, $C4,$00                  ; mov a,$F4 / mov $00,a
     .byte $E4,$F4, $64,$00, $F0,$FA         ; loop: mov a,$F4 / cmp a,$00 / beq loop
@@ -168,6 +171,18 @@ audio_init:
     lda #$01
     sta apu_ok
 
+    ; A new EDL only counts once the old echo length has run out, and that is
+    ; undefined at power-on (Snes9x 1.55, so Delta on iOS, starts at 28 KB): an
+    ; echo let loose from $E000 with the old length wraps round and wipes the
+    ; samples and the driver. So: muted, no echo writes and every voice keyed off
+    ; until the longest there is (30 KB, 240 ms) is over, then once round the new
+    ; buffer to clear it, and only then sound.
+    ldx #DSP_FLG
+    lda #$60
+    jsr dsp_write
+    ldx #DSP_KOF
+    lda #$FF
+    jsr dsp_write
     ldx #$6D                ; ESA: echo buffer at $E000
     lda #$E0
     jsr dsp_write
@@ -198,9 +213,6 @@ audio_init:
     jsr dsp_write
     ldx #$7F
     jsr dsp_write
-    ldx #DSP_FLG
-    lda #$00                ; echo writes on, not muted
-    jsr dsp_write
     ldx #$0C
     lda #$7F                ; master volume full: voice volumes leave mix headroom
     jsr dsp_write
@@ -216,14 +228,36 @@ audio_init:
     ldx #DSP_NON
     jsr dsp_write
     stz non_sh
-    ldx #$4D
-    jsr dsp_write
-    ldx #DSP_KOF
+    ldx #DSP_EON
     jsr dsp_write
     ldx #$5D
     lda #$30                ; sample directory page $30 -> $3000
     jsr dsp_write
+    ldx #ECHO_OLD           ; the old echo length runs out
+    jsr wait_vbls
+    ldx #DSP_FLG
+    lda #$40                ; echo writes on, still muted
+    jsr dsp_write
+    ldx #ECHO_CLEAR         ; nothing is playing: the buffer fills with silence
+    jsr wait_vbls
+    ldx #DSP_KOF
+    lda #$00
+    jsr dsp_write
+    ldx #DSP_FLG            ; echo writes on, not muted
+    jsr dsp_write
     rtl
+
+; wait_vbls: X = how many vertical blanks to see begin (NMI is still off)
+wait_vbls:
+@in:
+    lda HVBJOY
+    bmi @in
+@out:
+    lda HVBJOY
+    bpl @out
+    dex
+    bne @in
+    rts
 
 ; a1 = byte count, aptr = source; port counter runs 0,1,2...
 upload_bytes:
