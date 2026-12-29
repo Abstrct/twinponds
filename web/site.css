@@ -14,10 +14,12 @@
 @media (min-width:3840px){:root{--u:5px;--p:5px}}
 @media (max-width:1000px){:root{--p:2px}}
 @media (max-width:760px){:root{--u:calc(100vw / 300)}}
+/* a phone on its side: the whole sheet, with its Play button */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){:root{--u:calc(100vh / 228);--u:calc(100svh / 228)}.yard{height:calc(var(--u)*256) !important}}
 
 *{box-sizing:border-box}
 html{background:var(--night);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--sheet);font:600 16px/1.35 var(--type);overflow-x:hidden}
+body{margin:0;color:var(--sheet);font:600 16px/1.35 var(--type);overflow-x:hidden;touch-action:manipulation}   /* two quick taps on the tape's buttons aren't a zoom */
 img{display:block;image-rendering:pixelated}
 h1,p{margin:0}
 button{font:inherit;color:inherit}

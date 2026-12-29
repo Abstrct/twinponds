@@ -26,6 +26,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--night);color:var(--sheet);overflow:hidden}
 body{font:600 15px/1.3 var(--type);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html,body,.app{touch-action:none}          /* no zooming or scrolling while playing */
 button{font:inherit}
 .app{position:fixed;inset:0;overflow:hidden;background:var(--night)}
 .safe-probe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -33,6 +34,7 @@ button{font:inherit}
 /* the screen */
 #stage{position:absolute;background:#080818;outline:6px solid var(--sheet)}
 .touch #stage{outline:0}
+#stage:not([style]){inset:0;outline:0;background:none}      /* until tp.js has placed it */
 #screen{display:block;width:100%;height:100%;image-rendering:pixelated;outline:none}
 #status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--lamp)}
 #toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:6px 14px;background:var(--night);color:var(--lamp);border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
@@ -62,6 +64,7 @@ kbd.gp svg circle.hit{fill:var(--lamp);stroke:var(--lamp)}
 /* the touch pad: gold is live, as on each event's sign */
 .pad{display:none;position:absolute;inset:0;touch-action:none;z-index:3}
 .touch .pad{display:block}
+html:has(.zoomed),:has(>.zoomed),.zoomed,.zoomed .pad,.zoomed .dpad,.zoomed .face{touch-action:pinch-zoom}
 .touch #bar{display:none}
 .dpad,.face{position:absolute;touch-action:none}
 .dpad svg{width:100%;height:100%;overflow:visible}
@@ -85,11 +88,11 @@ kbd.gp svg circle.hit{fill:var(--lamp);stroke:var(--lamp)}
 .sb i{display:block;width:46px;height:14px;border-radius:8px;background:#454c74;transform:rotate(-20deg)}
 .sb.on i{background:var(--lamp)}
 
-/* a phone on its side: the buttons go to the corners */
+/* a phone on its side: the small buttons go to the corners */
 .touch .tbtn .t{display:none}
-.touch.landscape #top{pointer-events:none}
+@media (pointer:coarse){.tbtn .t{display:none}}
+.touch.landscape #top{pointer-events:none;gap:0;padding-left:calc(env(safe-area-inset-left) + 4px);padding-right:calc(env(safe-area-inset-right) + 4px)}
 .touch.landscape #top>.tbtn{pointer-events:auto;background:rgba(12,16,40,.7)}
-.touch.landscape.overlap .fb,.touch.landscape.overlap .dpad .cross{opacity:.82}
 
 /* on the sheet, on the home page */
 .embed #top,.embed #bar,.embed .pad{display:none}
@@ -114,7 +117,7 @@ kbd.gp svg circle.hit{fill:var(--lamp);stroke:var(--lamp)}
 /* settings */
 .dialog{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,8,24,.72)}
 .dialog[hidden]{display:none}
-.dbox{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--sheet);color:#201828;border-radius:4px;padding:18px 22px 22px}
+.dbox{touch-action:pan-y;width:min(480px,100%);max-height:100%;overflow:auto;background:var(--sheet);color:#201828;border-radius:4px;padding:18px 22px 22px}
 .dbox h2{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800}
 .dbox h3{margin:18px 0 2px;font-size:18px;font-weight:800}
 .dbox p{margin:0 0 10px;font-weight:400}

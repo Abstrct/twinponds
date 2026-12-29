@@ -74,6 +74,7 @@ game stays a surprise, and it never lets the title screen run on to its demos. E
 make web        # after changing the game: copies the tested ROM and soundtrack/ into web/ and checks the site. Commit what it changes
 make webart     # after changing the site's pictures (tools/web/yard.py, pictures.py)
 make webcore    # rebuilds the player's emulator (Snes9x, needs Emscripten)
+node tools/web/fit.mjs   # after changing the player: does everything fit on 21 phones and tablets, both ways up? (needs Chrome)
 ```
 
 GitHub doesn't build the ROM; the site carries the one that was tested, and `tools/web/check.py` stops the deploy if it and

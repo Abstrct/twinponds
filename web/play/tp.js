@@ -110,7 +110,7 @@ function pollPads() {
   padBits = b; pad2Bits = b2;
   return b;
 }
-addEventListener('gamepadconnected', () => { toast('Gamepad connected'); lastInput('pad'); });
+addEventListener('gamepadconnected', () => { toast('Gamepad connected'); if (!coarse) lastInput('pad'); });    // on a phone the touch pad stays until a button is pressed
 addEventListener('gamepaddisconnected', () => toast('Gamepad disconnected'));
 
 // an angle (degrees, 0 = right, 90 = down) -> d-pad bits; diagonals get 40 of the 360
@@ -289,7 +289,9 @@ const sameCtx = (a, b) => a.kind === b.kind && a.idx === b.idx;
 const words = w => w ? (w[0] + w.slice(1).toLowerCase()).replace('+', ' + ') : '';
 function refreshLabels() {
   const ev = ctx.kind === 'event' ? game && game.events[ctx.idx] : null;
+  const was = app.dataset.ctx;
   app.dataset.ctx = ctx.kind;
+  if (POPS.has(was) !== POPS.has(ctx.kind)) layout();
   if (ctx.kind !== 'name' && app.classList.contains('typing')) { typeIn.blur(); app.classList.remove('typing'); layout(); }
   // the touch pad: lit parts in colour, the rest grey (still live), the card's words
   const lit = ev ? new Set(ev.lit) : null;
@@ -591,14 +593,22 @@ shareBtn.addEventListener('click', () => { shareBtn.blur(); canvas.focus(); shar
 // ---------------------------------------------------------------- layout
 const bar = $('#bar');
 bar.prepend(legend);
+// Everything is placed from the size of the page itself. Safari's zoom changes innerWidth and the
+// visual viewport, and a page laid out from those ends up small and off in a corner.
+const POPS = new Set(['name', 'final']);           // screens with a button of their own: type your name, save the standings
 function layout() {
-  const vv = window.visualViewport;
-  const W = vv ? vv.width : innerWidth, H = vv ? vv.height : innerHeight;
-  const touch = touchShown();
+  const W = app.clientWidth, full = app.clientHeight, vv = window.visualViewport;
+  const typing = app.classList.contains('typing');
+  const H = typing && vv && vv.scale < 1.02 ? Math.min(full, vv.height) : full;      // the phone's keyboard covers the rest
+  const touch = touchShown(), upright = full >= W;
   app.classList.toggle('touch', touch);
+  app.classList.toggle('landscape', touch && !upright);
   const sa = safeArea();
   let sx, sy, sw, sh;
-  const ASPECT = 4 / 3;
+  const ASPECT = 4 / 3, BAR = 48;                 // BAR: the row of small buttons along the top
+  const pop = touch && !typing && POPS.has(app.dataset.ctx);
+  const WORD = pop && upright ? 60 : 28, SYS = 46;        // over the pad, the d-pad's word or that button; under it, SELECT and START
+  const grow = 0.85 + 0.15 * settings.padSize;
   if (EMBED) {
     sw = W; sh = W / ASPECT;
     if (sh > H) { sh = H; sw = H * ASPECT; }
@@ -612,45 +622,40 @@ function layout() {
     const k = Math.floor(sh / 224);
     if (k >= 2 && k * 224 >= sh * 0.9) { sh = k * 224; sw = sh * ASPECT; }
     sx = (W - sw) / 2; sy = top + Math.max(8, (ah - sh) / 2 + 4);
-  } else if (H >= W) {
-    // portrait: the screen across the top, the pad under it
-    const top = sa.t + 44;
-    sw = W; sh = W / ASPECT;
-    if (sh > H * 0.5) { sh = H * 0.5; sw = sh * ASPECT; }
-    sx = (W - sw) / 2; sy = top;
-    const padTop = sy + sh, padH = H - padTop - sa.b;
-    const size = settings.padSize;
-    const d = Math.min(W * 0.40, padH * 0.62, 210) * (0.85 + 0.15 * size);
-    const cy = padTop + Math.min(padH * 0.44, padH - d / 2 - 70);
-    place(dpad, sa.l + Math.max(d / 2 + 14, W * 0.25), cy + 8, d);
-    place(face, W - sa.r - Math.max(d / 2 + 14, W * 0.25), cy, d * 1.06);
-    const sy2 = Math.min(H - sa.b - 34, cy + d / 2 + 40);
-    sysAt('SELECT', W / 2 - 34, sy2); sysAt('START', W / 2 + 34, sy2);
+  } else if (upright) {
+    // held upright: the screen across the top, the pad under it
+    sy = sa.t + BAR;
+    sh = Math.min(W / ASPECT, typing ? H - sy - 8 : Math.max(full * 0.5, full - sy - sa.b - 420));
+    sh = Math.min(sh, typing ? sh : full - sy - sa.b - 200); sw = sh * ASPECT;
+    sx = (W - sw) / 2;
+    const padTop = sy + sh, padH = full - sa.b - padTop;
+    const d = Math.min(W / 2 - 18, padH - WORD - SYS - 8, Math.min(W * 0.42, 230) * grow);
+    const cy = padTop + (padH - WORD - d - SYS) * 0.4 + WORD + d / 2, x = Math.max(d / 2 + 12, Math.min(W * 0.25, d / 2 + 48));
+    placePad(x, W - x, cy, d);
+    sysAt('SELECT', W / 2 - 34, cy + d / 2 + 32); sysAt('START', W / 2 + 34, cy + d / 2 + 32);
   } else {
-    // landscape: the screen in the middle, the d-pad left, the buttons right
-    const side = Math.max(160, Math.min(W * 0.22, 240));
-    sh = H - sa.t - sa.b; sw = sh * ASPECT;
-    if (sw > W - 2 * side - sa.l - sa.r) { sw = W - 2 * side - sa.l - sa.r; sh = sw / ASPECT; }
-    if (sw < W * 0.5) { sw = W * 0.5; sh = sw / ASPECT; }       // a narrow phone: the pad overlaps a little
-    sx = (W - sw) / 2; sy = sa.t + (H - sa.t - sa.b - sh) / 2;
-    const sideW = (W - sw) / 2;
-    const d = Math.min(sideW * 0.86, H * 0.42, 190) * (0.85 + 0.15 * settings.padSize);
-    place(dpad, sa.l + Math.max(sideW / 2, d / 2 + 10), H * 0.6, d);
-    place(face, W - sa.r - Math.max(sideW / 2, d / 2 + 10), H * 0.56, d * 1.06);
-    // SELECT and START under the d-pad and the buttons, clear of the picture
-    const dx = sa.l + Math.max(sideW / 2, d / 2 + 10), fx = W - sa.r - Math.max(sideW / 2, d / 2 + 10);
-    sysAt('SELECT', dx, H - sa.b - 24); sysAt('START', fx, H - sa.b - 24);
-    app.classList.toggle('overlap', sideW < d * 0.8);
+    // on its side: the screen in the middle and a column each side for the d-pad and the buttons,
+    // inside the notch. The picture gives way before anything overlaps it
+    const edge = Math.max(sa.l, sa.r), room = H - sa.t - (typing ? 0 : sa.b) - (pop ? 54 : 0), GAP = 10;
+    const least = typing ? 0 : Math.max(140, Math.min(Math.max(W * 0.14, 126), 170) * grow + 2 * GAP);   // never thinner than the small buttons over it
+    sw = Math.min(room * ASPECT, W - 2 * (edge + least)); sh = sw / ASPECT;
+    sx = (W - sw) / 2; sy = sa.t + (room - sh) / 2;
+    const col = sx - edge, floor = full - sa.b;
+    const d = Math.min(col - 2 * GAP, floor - sa.t - BAR - WORD - SYS, Math.min(Math.max(W * 0.16, 134), 190) * grow);
+    const cy = Math.max(sa.t + BAR + WORD + d / 2, Math.min(full * 0.58, floor - SYS - d / 2)), x = edge + col / 2;
+    placePad(x, W - x, cy, d);
+    const y = Math.min(floor - 20, cy + d / 2 + 34);
+    sysAt('SELECT', x, y); sysAt('START', W - x, y);
   }
-  app.classList.toggle('landscape', touch && W > H);
-  typeBtn.style.cssText = touch && H >= W ? `left:${W / 2}px;top:${sy + sh + 30}px` : `left:${W / 2}px;top:${sy + sh - 30}px`;
-  // the standings button: under the screen on a phone held upright, else in the top bar's middle
-  const topBox = $('#top').getBoundingClientRect();
-  shareBtn.style.cssText = touch && H >= W ? `left:${W / 2}px;top:${sy + sh + 30}px` : `left:${W / 2}px;top:${topBox.top + topBox.height / 2 + (touch ? 0 : 2)}px`;
+  // typing a name, and saving the standings: a row under the screen on a phone
+  const under = sy + sh + (upright ? 32 : 28);
+  typeBtn.style.cssText = `left:${W / 2}px;top:${under}px`;
+  shareBtn.style.cssText = `left:${W / 2}px;top:${touch ? under : sa.t + BAR / 2 + 4}px`;
   stage.style.cssText = `left:${sx}px;top:${sy}px;width:${sw}px;height:${sh}px`;
   geo = null;
   requestAnimationFrame(() => { if (touch) measure(); });
 }
+function placePad(lx, rx, y, d) { place(dpad, lx, y, d * 0.95); place(face, rx, y, d); }
 function sysAt(n, x, y) { sysBtn[n].style.cssText = `left:${x}px;top:${y}px`; }
 function place(e, x, y, d) { e.style.cssText = `left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px`; }
 const probe = el('div', 'safe-probe'); document.body.appendChild(probe);
@@ -658,9 +663,18 @@ function safeArea() {
   const cs = getComputedStyle(probe);
   return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
 }
-addEventListener('resize', layout);
-if (window.visualViewport) visualViewport.addEventListener('resize', layout);
+new ResizeObserver(layout).observe(app);
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (app.classList.contains('typing')) layout(); app.classList.toggle('zoomed', zoomed()); });
 addEventListener('orientationchange', () => setTimeout(layout, 120));
+
+// Two thumbs on a pad look like a pinch, and quick taps like a double tap. Safari pays no attention to
+// user-scalable=no, so nothing here may start a zoom. A page can't undo one either: if it got in
+// anyway, two fingers are left alone until they've pinched it back.
+const zoomed = () => !EMBED && !!window.visualViewport && visualViewport.scale > 1.02;
+if (!EMBED) {
+  for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, e => { if (!zoomed()) e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 && !zoomed()) e.preventDefault(); }, { passive: false });
+}
 // a touch anywhere brings the pad back after keys or a gamepad
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch') lastInput('touch'); }, { capture: true });
 
@@ -761,7 +775,7 @@ if (EMBED) {
 // for the console (and tests): what the page thinks is on screen
 const TP = window.TP = {
   trace: null,
-  sharePicture, picture,
+  sharePicture, picture, layout,
   get ctx() { return ctx; }, get frames() { return frames; }, get input() { return inputMode; },
   get sound() { return { state: actx && actx.state, rate: actx && actx.sampleRate, sent: soundSent, peak: soundPeak, worklet: !!node }; },
   // run n frames now, holding these buttons (names), as a test would ('2A': the second controller's A)
